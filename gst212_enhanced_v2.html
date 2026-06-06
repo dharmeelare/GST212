@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GST 212 – Philosophy Study Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f0e17;
+  --paper: #f7f4ef;
+  --gold: #c9a84c;
+  --gold-light: #e8d5a3;
+  --gold-dim: #c9a84c33;
+  --navy: #1a1a2e;
+  --navy-mid: #16213e;
+  --red: #e05c3a;
+  --green: #3a8c5c;
+  --card: #ffffff;
+  --muted: #6b6660;
+  --border: #ddd8d0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--navy);
+  padding: 28px 40px 24px;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, #c9a84c18 0%, transparent 70%);
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+}
+.header-title h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: #fff;
+  line-height: 1.2;
+}
+.header-title p { color: var(--gold-light); font-size: 0.85rem; margin-top: 4px; font-weight: 300; }
+.header-stats {
+  display: flex;
+  gap: 16px;
+}
+.stat-chip {
+  background: #ffffff14;
+  border: 1px solid #ffffff22;
+  border-radius: 8px;
+  padding: 8px 14px;
+  text-align: center;
+  color: #fff;
+}
+.stat-chip .num { font-size: 1.3rem; font-weight: 700; color: var(--gold); display: block; }
+.stat-chip .lbl { font-size: 0.7rem; opacity: .7; letter-spacing: .05em; text-transform: uppercase; }
+
+/* ── NAV TABS ── */
+.tab-bar {
+  background: var(--navy-mid);
+  padding: 0 40px;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+  padding: 14px 20px;
+  color: #aaa;
+  font-size: 0.83rem;
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: all .2s;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: .03em;
+}
+.tab-btn:hover { color: var(--gold-light); }
+.tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ── LAYOUT ── */
+.app-body { max-width: 1100px; margin: 0 auto; padding: 28px 24px; }
+
+/* ── MODE BUTTONS ── */
+.mode-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.mode-btn {
+  padding: 9px 18px;
+  border-radius: 24px;
+  border: 2px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--muted);
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mode-btn:hover { border-color: var(--gold); color: var(--ink); }
+.mode-btn.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+
+/* ── PANELS ── */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── NOTES PANEL ── */
+.notes-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  min-height: 540px;
+}
+.topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.topic-item {
+  padding: 11px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  border: 1px solid transparent;
+  transition: all .18s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+}
+.topic-item:hover { border-color: var(--gold); }
+.topic-item.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.topic-item .t-num {
+  background: var(--gold-dim);
+  color: var(--gold);
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+.topic-item.active .t-num { background: #ffffff22; color: var(--gold-light); }
+
+.notes-content {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 28px 32px;
+  overflow-y: auto;
+  max-height: 74vh;
+}
+.notes-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: var(--navy);
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--gold-dim);
+}
+.notes-content h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 18px 0 8px;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.notes-content h3::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+.notes-content p { margin-bottom: 10px; font-size: 0.93rem; color: #333; }
+.notes-content ul { margin: 6px 0 12px 0; list-style: none; }
+.notes-content ul li {
+  padding: 5px 0 5px 20px;
+  font-size: 0.9rem;
+  color: #333;
+  position: relative;
+  border-bottom: 1px dashed #eee;
+}
+.notes-content ul li:last-child { border-bottom: none; }
+.notes-content ul li::before {
+  content: '→';
+  color: var(--gold);
+  position: absolute;
+  left: 0;
+  font-size: 0.8rem;
+}
+.key-box {
+  background: #fffbf0;
+  border: 1px solid var(--gold);
+  border-left: 4px solid var(--gold);
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 10px 0;
+  font-size: 0.88rem;
+}
+.key-box strong { color: #7a5c00; }
+
+/* AI Explain button */
+.ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--navy);
+  color: var(--gold);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  margin-top: 16px;
+  font-family: 'DM Sans', sans-serif;
+  transition: opacity .2s;
+}
+.ai-btn:hover { opacity: .85; }
+.ai-response {
+  background: #f0f4ff;
+  border-left: 3px solid #4a6cf7;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-top: 12px;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  display: none;
+}
+.ai-response.visible { display: block; }
+.ai-loading { color: var(--muted); font-style: italic; }
+
+/* ── QUIZ PANEL ── */
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.quiz-controls { display: flex; gap: 10px; flex-wrap: wrap; }
+.quiz-select {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  background: #fff;
+  cursor: pointer;
+}
+.quiz-start-btn {
+  padding: 9px 22px;
+  background: var(--navy);
+  color: var(--gold);
+  border: none;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: opacity .2s;
+}
+.quiz-start-btn:hover { opacity: .85; }
+
+.progress-bar-wrap {
+  background: #eee;
+  border-radius: 10px;
+  height: 6px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--red));
+  border-radius: 10px;
+  transition: width .4s ease;
+}
+
+.q-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 28px 32px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 16px #0000060a;
+}
+.q-meta {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.q-text {
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin-bottom: 22px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.opt-btn {
+  padding: 13px 16px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: #fafafa;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  text-align: left;
+  transition: all .18s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--navy); background: #f0f2ff; }
+.opt-btn .opt-key {
+  min-width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.opt-btn.correct { border-color: var(--green); background: #f0fdf4; color: var(--green); }
+.opt-btn.correct .opt-key { background: var(--green); color: #fff; }
+.opt-btn.wrong { border-color: var(--red); background: #fff5f3; color: var(--red); }
+.opt-btn.wrong .opt-key { background: var(--red); color: #fff; }
+.opt-btn:disabled { cursor: default; }
+
+.q-feedback {
+  font-size: 0.88rem;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  display: none;
+}
+.q-feedback.show { display: block; }
+.q-feedback.ok { background: #f0fdf4; color: var(--green); border: 1px solid #bbf7d0; }
+.q-feedback.bad { background: #fff5f3; color: var(--red); border: 1px solid #fecaca; }
+
+.q-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.q-nav-btn {
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  transition: all .2s;
+}
+.q-nav-btn.prev { background: #eee; color: var(--ink); }
+.q-nav-btn.next { background: var(--navy); color: var(--gold); }
+.q-nav-btn:hover:not(:disabled) { opacity: .85; }
+.q-nav-btn:disabled { opacity: .35; cursor: default; }
+
+.quiz-score-card {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 16px;
+  padding: 40px;
+  text-align: center;
+  display: none;
+}
+.quiz-score-card.show { display: block; }
+.score-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.score-label { color: #aaa; margin-top: 6px; margin-bottom: 24px; }
+.score-grid {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 28px;
+}
+.score-item .s-num { font-size: 1.6rem; font-weight: 700; }
+.score-item .s-lbl { font-size: 0.75rem; color: #aaa; text-transform: uppercase; letter-spacing: .06em; }
+.score-correct { color: #6ee7b7; }
+.score-wrong { color: #fca5a5; }
+.score-skipped { color: #fde68a; }
+.retry-btn {
+  padding: 12px 28px;
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .2s;
+}
+.retry-btn:hover { opacity: .9; }
+
+/* ── FLASHCARDS ── */
+.flashcard-wrap {
+  perspective: 1000px;
+  margin: 0 auto 24px;
+  max-width: 620px;
+  height: 280px;
+  cursor: pointer;
+}
+.flashcard {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .5s ease;
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+  backface-visibility: hidden;
+}
+.fc-front {
+  background: var(--navy);
+  color: #fff;
+  border: 2px solid #ffffff18;
+}
+.fc-back {
+  background: #fff;
+  border: 2px solid var(--gold);
+  transform: rotateY(180deg);
+}
+.fc-tag {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  opacity: .55;
+  margin-bottom: 12px;
+}
+.fc-question {
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #fff;
+}
+.fc-answer {
+  font-size: 1rem;
+  color: var(--navy);
+  font-weight: 600;
+}
+.fc-hint {
+  font-size: 0.78rem;
+  color: var(--gold);
+  margin-top: 14px;
+}
+.fc-hint-back {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.fc-controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  max-width: 620px;
+  margin: 0 auto;
+}
+.fc-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all .2s;
+  font-weight: 500;
+}
+.fc-btn.got-it { background: var(--green); color: #fff; }
+.fc-btn.review { background: #fff3; color: var(--ink); border: 1px solid var(--border); }
+.fc-btn.skip { background: #eee; color: var(--muted); }
+.fc-progress { text-align: center; font-size: 0.8rem; color: var(--muted); margin: 12px 0; }
+
+/* ── ASK AI ── */
+.ask-ai-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.ask-ai-intro {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.ask-ai-intro .icon { font-size: 2rem; flex-shrink: 0; }
+.ask-ai-intro h3 { font-family: 'Playfair Display', serif; margin-bottom: 6px; color: var(--gold); }
+.ask-ai-intro p { font-size: 0.88rem; color: #ccc; }
+
+.quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.quick-chip {
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  background: #fff;
+  transition: all .18s;
+  color: var(--ink);
+}
+.quick-chip:hover { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+
+.chat-box {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.chat-msgs {
+  padding: 20px;
+  min-height: 200px;
+  max-height: 380px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.msg {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.msg.user { flex-direction: row-reverse; }
+.msg-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+.msg.user .msg-avatar { background: var(--navy); color: var(--gold); }
+.msg.ai .msg-avatar { background: var(--gold-dim); color: var(--gold); }
+.msg-bubble {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.msg.user .msg-bubble { background: var(--navy); color: #fff; border-bottom-right-radius: 4px; }
+.msg.ai .msg-bubble { background: #f7f4ef; color: var(--ink); border-bottom-left-radius: 4px; }
+.chat-input-row {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid var(--border);
+}
+.chat-input {
+  flex: 1;
+  padding: 14px 18px;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  background: #fafafa;
+  outline: none;
+  resize: none;
+}
+.chat-send {
+  padding: 14px 20px;
+  background: var(--navy);
+  color: var(--gold);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: opacity .2s;
+}
+.chat-send:hover { opacity: .85; }
+
+/* ── PROGRESS ── */
+.progress-panel { }
+.prog-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  color: var(--navy);
+}
+.topic-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+.prog-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.prog-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+.prog-card-name { font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+.prog-card-pct { font-size: 1rem; font-weight: 700; color: var(--gold); }
+.prog-bar-bg {
+  height: 6px;
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.prog-bar-fg {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--green));
+  border-radius: 10px;
+  transition: width .6s ease;
+}
+.prog-card-stats { font-size: 0.75rem; color: var(--muted); }
+
+.overall-banner {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.ob-score {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  color: var(--gold);
+}
+.ob-label { font-size: 0.8rem; color: #aaa; text-transform: uppercase; letter-spacing: .06em; }
+.ob-divider { width: 1px; background: #fff2; align-self: stretch; }
+
+/* Responsive */
+@media (max-width: 720px) {
+  header { padding: 20px; }
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  .tab-bar { padding: 0 12px; }
+  .app-body { padding: 16px 12px; }
+  .notes-grid { grid-template-columns: 1fr; }
+  .topic-list { flex-direction: row; flex-wrap: wrap; }
+  .options-grid { grid-template-columns: 1fr; }
+  .header-stats { gap: 8px; }
+  .overall-banner { flex-wrap: wrap; gap: 14px; }
+}
+
+/* Spinner */
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  vertical-align: middle;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Fade in */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.panel.active { animation: fadeIn .3s ease; }
+
+/* ── DARK MODE ── */
+body.dark {
+  --paper: #12111a;
+  --ink: #e8e4dc;
+  --card: #1e1c2a;
+  --border: #2e2b3d;
+  --muted: #9994a8;
+  background: var(--paper);
+}
+body.dark .notes-content,
+body.dark .q-card,
+body.dark .prog-card,
+body.dark .topic-item,
+body.dark .chat-box { background: var(--card); border-color: var(--border); }
+body.dark .notes-content p,
+body.dark .notes-content li,
+body.dark .q-text { color: #d0ccca; }
+body.dark .opt-btn { background: #1e1c2a; border-color: var(--border); color: var(--ink); }
+body.dark .opt-btn:hover:not(:disabled) { background: #2a283a; }
+body.dark .fc-back { background: #1e1c2a; }
+body.dark .quiz-select,
+body.dark .chat-input { background: #1e1c2a; color: var(--ink); border-color: var(--border); }
+body.dark .mode-btn { background: #1e1c2a; color: var(--muted); }
+body.dark .quick-chip { background: #1e1c2a; color: var(--ink); }
+body.dark .key-box { background: #1c1a10; }
+body.dark .ai-response { background: #171724; }
+body.dark .msg.ai .msg-bubble { background: #1e1c2a; }
+body.dark .chat-input { background: #1e1c2a; }
+body.dark header,
+body.dark .tab-bar { } /* already dark — no change needed */
+
+/* ── DARK MODE TOGGLE ── */
+.dark-toggle {
+  background: #ffffff18;
+  border: 1px solid #ffffff22;
+  border-radius: 20px;
+  padding: 7px 14px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background .2s;
+}
+.dark-toggle:hover { background: #ffffff28; }
+
+/* ── STREAK BADGE ── */
+.streak-chip {
+  background: linear-gradient(135deg, #ff9f43, #ee5a24);
+  border-radius: 8px;
+  padding: 8px 14px;
+  text-align: center;
+  color: #fff;
+}
+.streak-chip .num { font-size: 1.3rem; font-weight: 700; display: block; }
+.streak-chip .lbl { font-size: 0.7rem; opacity: .85; letter-spacing: .05em; text-transform: uppercase; }
+
+/* ── TIMED EXAM ── */
+.timer-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.timer-display {
+  background: var(--navy);
+  color: var(--gold);
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-family: 'Playfair Display', serif;
+  min-width: 90px;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: border-color .3s;
+}
+.timer-display.warning { border-color: #ff9f43; color: #ff9f43; }
+.timer-display.danger { border-color: var(--red); color: var(--red); animation: pulse .6s infinite alternate; }
+@keyframes pulse { from { opacity: 1; } to { opacity: .5; } }
+.timer-mode-badge {
+  background: #ff9f43;
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+.time-select {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  background: #fff;
+  cursor: pointer;
+}
+body.dark .time-select { background: #1e1c2a; color: var(--ink); border-color: var(--border); }
+
+/* ── WRONG ANSWER REVIEW ── */
+.review-wrap {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-top: 24px;
+}
+body.dark .review-wrap { background: var(--card); border-color: var(--border); }
+.review-wrap h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--red);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.review-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  background: #fafafa;
+}
+body.dark .review-item { background: #1a1828; }
+.review-item .ri-q { font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; color: var(--ink); }
+.review-item .ri-wrong { color: var(--red); font-size: 0.83rem; }
+.review-item .ri-correct { color: var(--green); font-size: 0.83rem; margin-top: 3px; }
+.review-item .ri-topic { font-size: 0.72rem; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .05em; }
+
+/* ── BADGES ── */
+.badges-section {
+  margin-top: 28px;
+}
+.badges-section h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+body.dark .badges-section h3 { color: var(--gold-light); }
+.badges-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.badge-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 24px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 2px solid;
+}
+.badge-chip.earned { background: linear-gradient(135deg, #fffbf0, #fef3c7); border-color: var(--gold); color: #7a5c00; }
+.badge-chip.locked { background: #f0eded; border-color: #ddd; color: #aaa; }
+body.dark .badge-chip.locked { background: #1e1c2a; border-color: #333; }
+
+/* ── PDF EXPORT BTN ── */
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: opacity .2s;
+  margin-top: 8px;
+  margin-left: 8px;
+}
+.pdf-btn:hover { opacity: .85; }
+
+/* ── ENHANCED EXPLAIN PANEL ── */
+.explain-panel {
+  margin-top: 20px;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  overflow: hidden;
+  display: none;
+}
+.explain-panel.visible { display: block; }
+.explain-tabs {
+  display: flex;
+  background: var(--navy);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.explain-tabs::-webkit-scrollbar { display: none; }
+.explain-tab {
+  padding: 10px 16px;
+  color: #aaa;
+  font-size: 0.8rem;
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  font-family: 'DM Sans', sans-serif;
+  transition: all .2s;
+  letter-spacing: .03em;
+}
+.explain-tab:hover { color: var(--gold-light); }
+.explain-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.explain-body {
+  background: #fffef8;
+  padding: 20px 24px;
+  font-size: 0.91rem;
+  line-height: 1.75;
+  color: #333;
+  min-height: 80px;
+}
+body.dark .explain-body { background: #1a1828; color: #d0ccca; }
+.explain-body.loading { color: var(--muted); font-style: italic; display: flex; align-items: center; gap: 8px; }
+.explain-pane { display: none; }
+.explain-pane.active { display: block; }
+.explain-body h4 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 14px 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+body.dark .explain-body h4 { color: var(--gold-light); }
+.explain-body h4::before { content: '▸'; color: var(--gold); }
+.explain-body ul { list-style: none; margin: 6px 0 12px 0; }
+.explain-body ul li {
+  padding: 5px 0 5px 18px;
+  position: relative;
+  border-bottom: 1px dashed #e8e4dc;
+  font-size: 0.88rem;
+}
+body.dark .explain-body ul li { border-color: #2e2b3d; }
+.explain-body ul li:last-child { border-bottom: none; }
+.explain-body ul li::before { content: '→'; color: var(--gold); position: absolute; left: 0; font-size: 0.78rem; }
+.explain-body .trap-box {
+  background: #fff5f3;
+  border-left: 4px solid var(--red);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  font-size: 0.87rem;
+}
+body.dark .explain-body .trap-box { background: #2a1a18; }
+.explain-body .trap-box strong { color: var(--red); }
+.explain-body .example-box {
+  background: #f0f4ff;
+  border-left: 4px solid #4a6cf7;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  font-size: 0.87rem;
+}
+body.dark .explain-body .example-box { background: #171724; }
+.explain-body .term-row {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #e8e4dc;
+  align-items: flex-start;
+}
+body.dark .explain-body .term-row { border-color: #2e2b3d; }
+.explain-body .term-row:last-child { border-bottom: none; }
+.explain-body .term-key {
+  background: var(--gold-dim);
+  color: #7a5c00;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.explain-close {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--navy);
+  padding: 8px 16px;
+  color: var(--gold-light);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.explain-close span { opacity: .6; font-size: 0.85rem; }
+
+/* ── RESET PROGRESS BTN ── */
+.reset-btn {
+  padding: 10px 20px;
+  background: transparent;
+  color: var(--red);
+  border: 2px solid var(--red);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all .2s;
+  margin-top: 12px;
+}
+.reset-btn:hover { background: var(--red); color: #fff; }
+
+/* ── SCORE CARD REVIEW BTN ── */
+.review-btn {
+  padding: 12px 28px;
+  background: transparent;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  margin-left: 10px;
+}
+.review-btn:hover { background: var(--gold); color: var(--navy); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-title">
+      <h1>GST 212 — Philosophy Study Hub</h1>
+      <p>Notes · Deep Explain AI · Quiz · Timed Exam · Flashcards · Ask AI · Progress · Badges</p>
+    </div>
+    <div class="header-stats">
+      <div class="streak-chip"><span class="num" id="stat-streak">0</span><span class="lbl">🔥 Streak</span></div>
+      <div class="stat-chip"><span class="num" id="stat-done">0</span><span class="lbl">Answered</span></div>
+      <div class="stat-chip"><span class="num" id="stat-pct">0%</span><span class="lbl">Accuracy</span></div>
+      <div class="stat-chip"><span class="num">330+</span><span class="lbl">Questions</span></div>
+      <button class="dark-toggle" onclick="toggleDark()" id="dark-btn">🌙 Dark</button>
+    </div>
+  </div>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('notes')">📖 Notes</button>
+  <button class="tab-btn" onclick="switchTab('quiz')">🧠 Quiz</button>
+  <button class="tab-btn" onclick="switchTab('flash')">🃏 Flashcards</button>
+  <button class="tab-btn" onclick="switchTab('ask')">✨ Ask AI</button>
+  <button class="tab-btn" onclick="switchTab('progress')">📊 Progress</button>
+</div>
+
+<div class="app-body">
+
+<!-- ══════════ NOTES PANEL ══════════ -->
+<div class="panel active" id="panel-notes">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+    <span style="font-size:0.82rem;color:var(--muted)">Viewing notes for the selected topic</span>
+    <button class="pdf-btn" onclick="exportNotesPDF()">📄 Export Notes as PDF</button>
+  </div>
+  <div class="notes-grid">
+    <div class="topic-list" id="topic-list"></div>
+    <div class="notes-content" id="notes-content">
+      <p style="color:var(--muted)">Select a topic from the left to view notes.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ QUIZ PANEL ══════════ -->
+<div class="panel" id="panel-quiz">
+  <div class="quiz-header">
+    <div class="quiz-controls">
+      <select class="quiz-select" id="quiz-topic-sel">
+        <option value="all">All Topics</option>
+      </select>
+      <select class="quiz-select" id="quiz-count-sel">
+        <option value="10">10 Questions</option>
+        <option value="20">20 Questions</option>
+        <option value="50">50 Questions</option>
+        <option value="100">100 Questions</option>
+      </select>
+      <select class="time-select" id="quiz-time-sel" title="Time limit per question (Timed Exam Mode)">
+        <option value="0">No Timer</option>
+        <option value="30">30 sec / question</option>
+        <option value="60">1 min / question</option>
+        <option value="90">90 sec / question</option>
+        <option value="120">2 min / question</option>
+      </select>
+    </div>
+    <button class="quiz-start-btn" onclick="startQuiz()">Start Quiz →</button>
+  </div>
+
+  <div class="timer-row" id="timer-row" style="display:none">
+    <span class="timer-mode-badge">⏱ TIMED</span>
+    <div class="timer-display" id="timer-display">0:30</div>
+    <span style="font-size:0.8rem;color:var(--muted)">Answer before time runs out!</span>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="q-progress" style="width:0%"></div>
+  </div>
+
+  <div class="q-card" id="q-card" style="display:none">
+    <div class="q-meta" id="q-meta"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options-grid" id="options-grid"></div>
+    <div class="q-feedback" id="q-feedback"></div>
+    <div class="q-nav">
+      <button class="q-nav-btn prev" id="q-prev" onclick="moveQ(-1)">← Prev</button>
+      <span id="q-counter" style="font-size:.85rem;color:var(--muted)"></span>
+      <button class="q-nav-btn next" id="q-next" onclick="moveQ(1)">Next →</button>
+    </div>
+  </div>
+
+  <div class="quiz-score-card" id="score-card">
+    <div class="score-big" id="score-pct"></div>
+    <div class="score-label">Quiz Complete</div>
+    <div class="score-grid">
+      <div class="score-item"><div class="s-num score-correct" id="sc-correct"></div><div class="s-lbl">Correct</div></div>
+      <div class="score-item"><div class="s-num score-wrong" id="sc-wrong"></div><div class="s-lbl">Wrong</div></div>
+      <div class="score-item"><div class="s-num score-skipped" id="sc-skip"></div><div class="s-lbl">Skipped</div></div>
+    </div>
+    <button class="retry-btn" onclick="startQuiz()">Try Again</button>
+    <button class="review-btn" onclick="showWrongReview()" id="review-btn" style="display:none">📋 Review Mistakes</button>
+  </div>
+
+  <div id="wrong-review" class="review-wrap" style="display:none">
+    <h3>❌ Questions You Got Wrong</h3>
+    <div id="wrong-list"></div>
+  </div>
+
+  <div id="quiz-start-msg" style="text-align:center;padding:60px 20px;color:var(--muted)">
+    <div style="font-size:3rem;margin-bottom:12px">🎯</div>
+    <p>Choose your topic, question count, and optional timer, then hit <strong>Start Quiz</strong>.</p>
+    <p style="margin-top:8px;font-size:0.82rem">💡 Select a time limit per question to enable <strong>Timed Exam Mode</strong></p>
+  </div>
+</div>
+
+<!-- ══════════ FLASHCARDS PANEL ══════════ -->
+<div class="panel" id="panel-flash">
+  <div class="mode-bar">
+    <button class="mode-btn active" id="fc-topic-btn" onclick="setFCTopic('all', this)">All Topics</button>
+    <select class="quiz-select" id="fc-topic-sel" onchange="setFCTopicSel(this.value)" style="padding:8px 14px">
+      <option value="all">— Filter by topic —</option>
+    </select>
+  </div>
+  <div class="fc-progress" id="fc-progress">Card 1 of 0</div>
+  <div class="flashcard-wrap" onclick="flipCard()">
+    <div class="flashcard" id="flashcard">
+      <div class="fc-face fc-front">
+        <div class="fc-tag">Question</div>
+        <div class="fc-question" id="fc-q">Loading cards…</div>
+        <div class="fc-hint">Tap to reveal answer</div>
+      </div>
+      <div class="fc-face fc-back">
+        <div class="fc-tag">Answer</div>
+        <div class="fc-answer" id="fc-a"></div>
+        <div class="fc-hint-back">← Tap to flip back</div>
+      </div>
+    </div>
+  </div>
+  <div class="fc-controls">
+    <button class="fc-btn review" onclick="fcNext(-1)">← Back</button>
+    <button class="fc-btn skip" onclick="fcShuffle()">🔀 Shuffle</button>
+    <button class="fc-btn got-it" onclick="fcNext(1)">Next →</button>
+  </div>
+</div>
+
+<!-- ══════════ ASK AI PANEL ══════════ -->
+<div class="panel" id="panel-ask">
+  <div class="ask-ai-wrap">
+    <div class="ask-ai-intro">
+      <div class="icon">✨</div>
+      <div>
+        <h3>Ask the Philosophy Tutor</h3>
+        <p>Ask anything about GST 212 — definitions, exam tips, tricky distinctions, or let it test you. The AI knows your course material.</p>
+      </div>
+    </div>
+    <div class="quick-chips">
+      <span class="quick-chip" onclick="quickAsk(this)">What is a syllogism?</span>
+      <span class="quick-chip" onclick="quickAsk(this)">Difference between deductive and inductive logic</span>
+      <span class="quick-chip" onclick="quickAsk(this)">Name all five sources of knowledge</span>
+      <span class="quick-chip" onclick="quickAsk(this)">What are the three laws of thought?</span>
+      <span class="quick-chip" onclick="quickAsk(this)">Explain Modus Ponens with an example</span>
+      <span class="quick-chip" onclick="quickAsk(this)">What is an ad hominem fallacy?</span>
+      <span class="quick-chip" onclick="quickAsk(this)">Quiz me on the branches of philosophy</span>
+      <span class="quick-chip" onclick="quickAsk(this)">What is Perry's four-stage model?</span>
+    </div>
+    <div class="chat-box">
+      <div class="chat-msgs" id="chat-msgs">
+        <div class="msg ai">
+          <div class="msg-avatar">🎓</div>
+          <div class="msg-bubble">Hello! I'm your GST 212 tutor. Ask me anything about philosophy — from the nature of wisdom to the rules of symbolic logic. I'm here to help you ace the exam! 📚</div>
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <textarea class="chat-input" id="chat-input" placeholder="Ask a philosophy question…" rows="1" onkeydown="chatEnter(event)"></textarea>
+        <button class="chat-send" onclick="sendChat()">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PROGRESS PANEL ══════════ -->
+<div class="panel" id="panel-progress">
+  <div class="overall-banner">
+    <div>
+      <div class="ob-label">Overall Score</div>
+      <div class="ob-score" id="ob-score">—</div>
+    </div>
+    <div class="ob-divider"></div>
+    <div>
+      <div class="ob-label">Questions Answered</div>
+      <div class="ob-score" id="ob-answered">0</div>
+    </div>
+    <div class="ob-divider"></div>
+    <div>
+      <div class="ob-label">Correct</div>
+      <div class="ob-score" style="color:#6ee7b7" id="ob-correct">0</div>
+    </div>
+    <div class="ob-divider"></div>
+    <div>
+      <div class="ob-label">Topics Studied</div>
+      <div class="ob-score" id="ob-topics">0 / 11</div>
+    </div>
+    <div class="ob-divider"></div>
+    <div>
+      <div class="ob-label">🔥 Best Streak</div>
+      <div class="ob-score" style="color:#ff9f43" id="ob-streak">0</div>
+    </div>
+  </div>
+  <div class="prog-heading">Per-Topic Breakdown</div>
+  <div class="topic-progress-grid" id="prog-grid"></div>
+
+  <div class="badges-section">
+    <h3>🏅 Achievements</h3>
+    <div class="badges-grid" id="badges-grid"></div>
+  </div>
+
+  <button class="reset-btn" onclick="resetProgress()">🗑 Reset All Progress</button>
+</div>
+
+</div><!-- end app-body -->
+
+<script>
+// ══════════ DATA ══════════
+const TOPICS = [
+  { id:'t1', title:'The Nature of Philosophy' },
+  { id:'t2', title:'Modes of Philosophy' },
+  { id:'t3', title:'Branches of Philosophy' },
+  { id:'t4', title:'Syllogism' },
+  { id:'t5', title:'Symbolic Logic' },
+  { id:'t6', title:'Fallacy' },
+  { id:'t7', title:'Laws of Thought' },
+  { id:'t8', title:'Arguments' },
+  { id:'t9', title:'Creative & Critical Thinking' },
+  { id:'t10', title:'Philosophy & Religion' },
+  { id:'t11', title:'Impact on Human Existence' },
+];
+
+const NOTES = {
+  t1: {
+    heading: 'The Meaning and Nature of Philosophy',
+    sections: [
+      { h: 'What is Philosophy?', body: `
+        <p>The word <strong>Philosophy</strong> comes from two Greek words: <em>Philo</em> (love) and <em>Sophia</em> (wisdom). Together they mean <strong>"love of wisdom."</strong> It is a strong desire to uncover what is hidden — an enquiry into the unknown for better understanding.</p>
+        <div class="key-box"><strong>Simple Definition:</strong> Philosophy is the systematic, rational, and critical investigation of fundamental questions about existence, knowledge, values, and reality.</div>
+      `},
+      { h: 'Key Thinkers', body: `
+        <ul>
+          <li><strong>Carter Good:</strong> Philosophy organises and systematises all fields of knowledge — comprising logic, ethics, aesthetics, metaphysics, and epistemology.</li>
+          <li><strong>Russell (2010):</strong> Philosophy examines assumptions underlying human thought, enabling clear and rational thinking.</li>
+          <li><strong>Jalaluddin & Idi (2013):</strong> Philosophy is a comprehensive and systematic view of the entire domain of knowledge.</li>
+          <li><strong>Stanford Encyclopedia:</strong> Philosophy fosters critical thinking, ethical reasoning, and conceptual clarity.</li>
+        </ul>
+      `},
+      { h: 'Characteristics of Philosophy', body: `
+        <ul>
+          <li><strong>Rational and Critical</strong> – Proceeds through argumentation and logical evaluation, not mere opinion.</li>
+          <li><strong>Reflective and Second-order</strong> – Reflects on foundations and methods of other disciplines.</li>
+          <li><strong>Systematic and Coherent</strong> – Organises ideas into logically consistent systems.</li>
+          <li><strong>Speculative yet Grounded</strong> – Ventures beyond observation while anchored in reason.</li>
+          <li><strong>Normative and Evaluative</strong> – Concerned with what <em>ought to be</em>.</li>
+          <li><strong>Universal and Foundational</strong> – Addresses questions that transcend cultures.</li>
+          <li><strong>Dialectical</strong> – Progresses through dialogue, debate, and opposing views.</li>
+          <li><strong>Practical and Transformative</strong> – Shapes human life and moral decision-making.</li>
+        </ul>
+      `},
+    ]
+  },
+  t2: {
+    heading: 'Modes of Philosophy',
+    sections: [
+      { h: 'The Four Modes', body: `
+        <div class="key-box"><strong>Four Modes:</strong> Speculative, Prescriptive, Analytic, and Critical.</div>
+        <ul>
+          <li><strong>Speculative Mode</strong> – Offers the most general and comprehensive view of the universe. Tries to make sense of the totality of being and experience. Associated with <strong>Aristotle</strong> (who called it "first philosophy").</li>
+          <li><strong>Prescriptive Mode</strong> – Prescribes what human behaviour should be; provides norms and standards. Includes ethics, social philosophy, and philosophy of education. Associated with <strong>Immanuel Kant</strong>.</li>
+          <li><strong>Analytic Mode</strong> – Clarifies language, meaning, and concepts. Concerned with meaning, definition, and verifiability. Associated with <strong>Ludwig Wittgenstein</strong>.</li>
+          <li><strong>Critical Mode</strong> – Examines foundations, presuppositions, and validity of claims. Questions the basis of science, morality, and religion. Associated with <strong>Immanuel Kant</strong> (Critique of Pure Reason).</li>
+        </ul>
+      `},
+      { h: 'Philosophers Associated with Each Mode', body: `
+        <ul>
+          <li>Speculative → <strong>Aristotle</strong></li>
+          <li>Prescriptive → <strong>Immanuel Kant</strong></li>
+          <li>Analytic → <strong>Ludwig Wittgenstein</strong></li>
+          <li>Critical → <strong>Immanuel Kant</strong></li>
+        </ul>
+      `},
+    ]
+  },
+  t3: {
+    heading: 'Branches of Philosophy',
+    sections: [
+      { h: 'Four Major Branches', body: `
+        <div class="key-box"><strong>Branches:</strong> Metaphysics, Epistemology, Axiology, Logic.</div>
+      `},
+      { h: '1. Metaphysics', body: `
+        <p>From Greek: <em>Meta</em> (beyond) + <em>Physika</em> (nature). Studies ultimate and fundamental reality — nature of God, the universe, man, and life.</p>
+        <div class="key-box"><strong>Sub-branches:</strong> Ontology (study of being), Cosmology (origin of the universe), Causality (cause & effect), Theology (conceptions of God).</div>
+      `},
+      { h: '2. Epistemology', body: `
+        <p>From Greek <em>Episteme</em> (knowledge). The <strong>theory of knowledge</strong> — studying its nature, source, and validity.</p>
+        <ul>
+          <li><strong>Revelation</strong> – Knowledge from God; accepted by faith.</li>
+          <li><strong>Empirical</strong> – Through the five senses; open to replication.</li>
+          <li><strong>Authoritative</strong> – From experts, tradition, textbooks.</li>
+          <li><strong>Rational</strong> – Through the reasoning faculty; formal logic.</li>
+          <li><strong>Intuition</strong> – Sudden, direct knowledge without reasoning.</li>
+        </ul>
+      `},
+      { h: '3. Axiology', body: `
+        <p>From Greek <em>Axios</em> (worth/value). Study of <strong>judgements about values</strong>.</p>
+        <ul>
+          <li><strong>Ethics</strong> – What makes actions right or wrong? "How should I behave?"</li>
+          <li><strong>Aesthetics</strong> – What is beautiful? Governs creation and appreciation of art.</li>
+        </ul>
+      `},
+      { h: '4. Logic', body: `
+        <p>Concerned with <strong>reasoning and distinguishing good from bad reasoning</strong>.</p>
+        <ul>
+          <li><strong>Deductive</strong>: General → Specific. Conclusion follows necessarily.</li>
+          <li><strong>Inductive</strong>: Specific → General. Conclusion is probable.</li>
+        </ul>
+      `},
+    ]
+  },
+  t4: {
+    heading: 'Syllogism',
+    sections: [
+      { h: 'What is a Syllogism?', body: `
+        <div class="key-box">A syllogism is a deductive argument with <strong>two premises and a conclusion</strong>. The conclusion follows necessarily from the premises.</div>
+        <p><em>Example:</em> All men are mortal (major premise). Socrates is a man (minor premise). ∴ Socrates is mortal (conclusion).</p>
+      `},
+      { h: 'Types of Syllogism', body: `
+        <ul>
+          <li><strong>Categorical Syllogism</strong> – Uses categorical propositions (A, E, I, O).</li>
+          <li><strong>Hypothetical Syllogism</strong> – Uses if-then propositions.</li>
+          <li><strong>Disjunctive Syllogism</strong> – Uses either-or propositions.</li>
+        </ul>
+      `},
+      { h: 'The Four Figures of Syllogism', body: `
+        <div class="key-box">The figure is determined by the <strong>position of the middle term (M)</strong> in the two premises.</div>
+        <ul>
+          <li><strong>Figure 1</strong>: M-P / S-M / ∴ S-P (M is subject in major, predicate in minor)</li>
+          <li><strong>Figure 2</strong>: P-M / S-M / ∴ S-P (M is predicate in both)</li>
+          <li><strong>Figure 3</strong>: M-P / M-S / ∴ S-P (M is subject in both)</li>
+          <li><strong>Figure 4</strong>: P-M / M-S / ∴ S-P (M is predicate in major, subject in minor)</li>
+        </ul>
+      `},
+      { h: 'Categorical Propositions (A, E, I, O)', body: `
+        <ul>
+          <li><strong>A</strong> – Universal Affirmative: "All S are P"</li>
+          <li><strong>E</strong> – Universal Negative: "No S are P"</li>
+          <li><strong>I</strong> – Particular Affirmative: "Some S are P"</li>
+          <li><strong>O</strong> – Particular Negative: "Some S are not P"</li>
+        </ul>
+      `},
+    ]
+  },
+  t5: {
+    heading: 'Symbolic Logic & Rules of Inference',
+    sections: [
+      { h: 'What is Symbolic Logic?', body: `
+        <p>Symbolic logic uses symbols and formal rules to represent and evaluate arguments. Like a "game" where legal moves guarantee a true conclusion from true premises.</p>
+        <div class="key-box">An argument with true premises and a valid form is called <strong>sound</strong>.</div>
+      `},
+      { h: 'The Nine Rules of Inference', body: `
+        <ul>
+          <li><strong>Modus Ponens (MP)</strong>: P→Q, P / ∴ Q (affirm antecedent)</li>
+          <li><strong>Modus Tollens (MT)</strong>: P→Q, ∼Q / ∴ ∼P (deny consequent)</li>
+          <li><strong>Hypothetical Syllogism (HS)</strong>: P→Q, Q→R / ∴ P→R</li>
+          <li><strong>Disjunctive Syllogism (DS)</strong>: P∨Q, ∼P / ∴ Q</li>
+          <li><strong>Simplification</strong>: P∧Q / ∴ P</li>
+          <li><strong>Conjunction</strong>: P, Q / ∴ P∧Q</li>
+          <li><strong>Addition (Generalisation)</strong>: P / ∴ P∨Q</li>
+          <li><strong>Constructive Dilemma</strong>: (P→Q)∧(R→S), P∨R / ∴ Q∨S</li>
+          <li><strong>Proof by Contradiction (Reductio)</strong>: Assume ∼P → contradiction / ∴ P</li>
+        </ul>
+      `},
+      { h: 'Common Invalid Forms', body: `
+        <ul>
+          <li><strong>Converse Error</strong>: Affirming the consequent (P→Q, Q / ∴ P) — INVALID</li>
+          <li><strong>Inverse Error</strong>: Denying the antecedent (P→Q, ∼P / ∴ ∼Q) — INVALID</li>
+        </ul>
+      `},
+    ]
+  },
+  t6: {
+    heading: 'Fallacy',
+    sections: [
+      { h: 'What is a Fallacy?', body: `
+        <div class="key-box">A <strong>fallacy</strong> is an error in reasoning that renders an argument invalid or deceptively persuasive without being logically sound.</div>
+      `},
+      { h: 'Formal Fallacies', body: `
+        <p>Errors in the logical <strong>form/structure</strong> of the argument.</p>
+        <ul>
+          <li>Affirming the Consequent (Converse Error)</li>
+          <li>Denying the Antecedent (Inverse Error)</li>
+          <li>Undistributed Middle Term</li>
+        </ul>
+      `},
+      { h: 'Informal Fallacies', body: `
+        <p>Errors in the <strong>content or context</strong> of the argument.</p>
+        <ul>
+          <li><strong>Ad Hominem</strong> – Attacking the person, not the argument</li>
+          <li><strong>Straw Man</strong> – Misrepresenting an opponent's position</li>
+          <li><strong>Appeal to Authority</strong> – Using authority inappropriately</li>
+          <li><strong>False Dilemma</strong> – Presenting only two options when more exist</li>
+          <li><strong>Slippery Slope</strong> – Claiming one event will lead to extreme consequences</li>
+          <li><strong>Circular Reasoning</strong> – The conclusion is used as a premise</li>
+          <li><strong>Hasty Generalisation</strong> – Drawing a broad conclusion from too few examples</li>
+          <li><strong>Post Hoc</strong> – "After this, therefore because of this"</li>
+          <li><strong>Red Herring</strong> – Introducing irrelevant information</li>
+        </ul>
+      `},
+    ]
+  },
+  t7: {
+    heading: 'Classical Laws of Thought',
+    sections: [
+      { h: 'Three Fundamental Laws', body: `
+        <div class="key-box">Formulated by <strong>Aristotle</strong>. They govern all rational thought.</div>
+        <ul>
+          <li><strong>Law of Identity (A = A)</strong>: A thing is identical to itself. Every proposition implies itself: P → P.</li>
+          <li><strong>Law of Non-Contradiction (¬(A ∧ ¬A))</strong>: A proposition cannot be both true and false at the same time and in the same sense.</li>
+          <li><strong>Law of Excluded Middle (A ∨ ¬A)</strong>: Every proposition is either true or false — there is no middle ground.</li>
+        </ul>
+      `},
+      { h: 'Intuitionists and the Excluded Middle', body: `
+        <p>Intuitionists reject the Law of Excluded Middle because it can prove the existence of mathematical objects without constructing one.</p>
+      `},
+    ]
+  },
+  t8: {
+    heading: 'Arguments',
+    sections: [
+      { h: 'What is an Argument?', body: `
+        <div class="key-box">An argument is a group of statements where one (the <strong>conclusion</strong>) is claimed to follow from the others (the <strong>premises</strong>).</div>
+      `},
+      { h: 'Types of Arguments', body: `
+        <ul>
+          <li><strong>Deductive</strong> – Conclusion follows necessarily; if premises are true, conclusion must be true.</li>
+          <li><strong>Inductive</strong> – Conclusion is probable; conclusion goes beyond what premises strictly warrant.</li>
+        </ul>
+      `},
+      { h: 'Validity and Soundness', body: `
+        <ul>
+          <li><strong>Valid</strong>: The logical form is correct (if premises are true, conclusion must be true).</li>
+          <li><strong>Sound</strong>: Valid AND all premises are actually true.</li>
+          <li><strong>Strong</strong> (inductive): If premises are true, conclusion is probably true.</li>
+          <li><strong>Cogent</strong>: Strong AND all premises are actually true.</li>
+        </ul>
+      `},
+    ]
+  },
+  t9: {
+    heading: 'Creative & Critical Thinking',
+    sections: [
+      { h: 'Critical Thinking', body: `
+        <div class="key-box">Critical thinking is the ability to <strong>objectively analyse and evaluate</strong> an issue in order to form a judgement. It involves questioning assumptions, detecting fallacies, and evaluating evidence.</div>
+        <p>Key skills: Analysis, Evaluation, Inference, Interpretation, Self-regulation, Explanation.</p>
+      `},
+      { h: 'Creative Thinking', body: `
+        <p>Creative thinking involves generating <strong>novel ideas and original solutions</strong> to problems. It uses divergent thinking — producing many possible answers — as opposed to convergent thinking.</p>
+      `},
+      { h: "William Perry's Four-Stage Model", body: `
+        <ul>
+          <li><strong>Stage 1 – Dualism</strong>: World is black and white; there is a right answer for everything.</li>
+          <li><strong>Stage 2 – Multiplicity</strong>: Recognises that opinions differ; all views seem equally valid.</li>
+          <li><strong>Stage 3 – Relativism</strong>: Understands that some views are better supported than others; knowledge is contextual.</li>
+          <li><strong>Stage 4 – Commitment within Relativism</strong>: Makes personal commitments based on evidence and reflection, while acknowledging uncertainty.</li>
+        </ul>
+      `},
+    ]
+  },
+  t10: {
+    heading: 'Philosophy & Religion',
+    sections: [
+      { h: 'Relationship Between Philosophy and Religion', body: `
+        <p>Both philosophy and religion address fundamental questions about existence, morality, and purpose. However:</p>
+        <ul>
+          <li><strong>Religion</strong> relies on faith, revelation, and authority (scripture, tradition).</li>
+          <li><strong>Philosophy</strong> relies on reason, argument, and critical examination.</li>
+          <li>Both seek <em>truth</em> and <em>meaning</em>, but through different methodologies.</li>
+        </ul>
+        <div class="key-box">Philosophy of Religion examines concepts like God's existence, the problem of evil, religious language, and the nature of faith.</div>
+      `},
+      { h: 'Key Questions', body: `
+        <ul>
+          <li>Does God exist? (Ontological, Cosmological, Teleological arguments)</li>
+          <li>If God exists and is all-good, why is there evil? (Problem of Evil)</li>
+          <li>Is religious belief rational?</li>
+          <li>What is the relationship between faith and reason?</li>
+        </ul>
+      `},
+    ]
+  },
+  t11: {
+    heading: 'Impact of Philosophy on Human Existence',
+    sections: [
+      { h: 'Why Philosophy Matters', body: `
+        <p>Philosophy shapes virtually every dimension of human life and civilisation:</p>
+        <ul>
+          <li><strong>Education</strong> – Philosophy of education determines aims, curriculum, and methods.</li>
+          <li><strong>Ethics & Moral Life</strong> – Provides frameworks for determining right from wrong.</li>
+          <li><strong>Science</strong> – Philosophy of science examines methods, assumptions, and limits of scientific knowledge.</li>
+          <li><strong>Politics</strong> – Political philosophy questions justice, rights, governance, and the legitimacy of authority.</li>
+          <li><strong>Culture & Art</strong> – Aesthetics shapes how we create and appreciate beauty.</li>
+          <li><strong>Personal Life</strong> – Philosophy guides self-understanding, decision-making, and the pursuit of the good life.</li>
+        </ul>
+      `},
+      { h: 'Philosophy and Human Values', body: `
+        <div class="key-box">Philosophy does not just describe how things are — it asks how things <em>ought</em> to be, making it an indispensable tool for human progress.</div>
+      `},
+    ]
+  },
+};
+
+// ══════════ MCQ BANK ══════════
+const MCQ = {
+  t1: [
+    {q:"The word 'philosophy' is derived from which language?", o:["Latin","Greek","Hebrew","Arabic"], a:1},
+    {q:"'Philo' in Greek means:", o:["Knowledge","Wisdom","Love","Truth"], a:2},
+    {q:"'Sophia' in Greek means:", o:["Love","Wisdom","Reason","Enquiry"], a:1},
+    {q:"The literal meaning of philosophy is:", o:["Study of science","Love of wisdom","Search for God","Knowledge of nature"], a:1},
+    {q:"According to Carter Good, philosophy is a science that seeks to:", o:["Prove God's existence","Organise and systematise all fields of knowledge","Study physical phenomena","Teach moral values only"], a:1},
+    {q:"Which is NOT a component of philosophy listed by Carter Good?", o:["Logic","Aesthetics","Theology","Metaphysics"], a:2},
+    {q:"Russell (2010) argues philosophy enables individuals to:", o:["Follow traditions blindly","Think clearly and rationally","Accept religious doctrines","Avoid questioning beliefs"], a:1},
+    {q:"Jalaluddin & Idi describe philosophy as:", o:["A narrow study","A comprehensive and systematic view","An empirical science only","A study of language only"], a:1},
+    {q:"Philosophy fosters critical thinking, ethical reasoning, and conceptual clarity — according to:", o:["Russell","Carter Good","Stanford Encyclopedia of Philosophy","Aristotle"], a:2},
+    {q:"Philosophy proceeds through argumentation and logical evaluation rather than:", o:["Evidence","Mere opinion or tradition","Critical analysis","Systematic thinking"], a:1},
+    {q:"The characteristic of philosophy concerned with 'what ought to be' is:", o:["Speculative","Dialectical","Normative and evaluative","Reflective"], a:2},
+    {q:"Philosophy's 'second-order' characteristic means it:", o:["Studies science directly","Reflects on the foundations of other disciplines","Only deals with second-hand knowledge","Is less important than other disciplines"], a:1},
+    {q:"The dialectical characteristic of philosophy means it progresses through:", o:["Individual thought alone","Sacred texts","Dialogue, debate and confrontation of opposing views","Laboratory experiments"], a:2},
+    {q:"'Speculative yet grounded' means philosophy:", o:["Makes guesses without reason","Ventures beyond observation while anchored in reason","Relies only on empirical evidence","Ignores reality"], a:1},
+    {q:"Which characteristic shows philosophy transcends particular cultures?", o:["Normative","Universal and foundational","Dialectical","Reflective"], a:1},
+    {q:"Philosophy is 'practical and transformative' because it:", o:["Only concerns abstract theory","Shapes human life and moral decision-making","Is limited to academia","Deals only with ancient problems"], a:1},
+    {q:"Philosophy asks fundamental questions such as:", o:["How fast does light travel?","What is the chemical formula of water?","What is knowledge and how can we know?","How many planets are in the solar system?"], a:2},
+    {q:"The fact that philosophy has no single universal definition implies it:", o:["Is unimportant","Tends to elude consensual definition","Is only for experts","Should be abandoned"], a:1},
+    {q:"Philosophy involves the use of all EXCEPT:", o:["Logic","Language analysis","Blind faith","Critical analysis"], a:2},
+    {q:"'Coherent reasoning' in philosophy means reasoning that is:", o:["Scattered and inconsistent","Logical, consistent and well-structured","Based only on feelings","Traditional and unchanging"], a:1},
+    {q:"Philosophy is called 'second-order' because it:", o:["Is less important than science","Studies the methods and foundations of other disciplines","Only studies secondary sources","Came after other subjects historically"], a:1},
+    {q:"Which philosopher said the unexamined life is not worth living?", o:["Aristotle","Plato","Socrates","Kant"], a:2},
+    {q:"The 'normative' characteristic of philosophy means it:", o:["Describes facts only","Prescribes standards of what ought to be","Avoids value judgements","Only studies language"], a:1},
+    {q:"Philosophy's 'foundational' role means it:", o:["Was the first academic subject","Provides the basic concepts and assumptions underlying all other fields","Is the most difficult subject","Deals only with ancient ideas"], a:1},
+    {q:"Which of these is NOT a component Carter Good lists for philosophy?", o:["Logic","Mathematics","Ethics","Aesthetics"], a:1},
+    {q:"The dialectical nature of philosophy means it advances through:", o:["Single thinkers working alone","Sacred texts and authority","Opposing positions and dialogue","Laboratory experiments"], a:2},
+    {q:"Why can't philosophy be reduced to a single universal definition?", o:["Philosophers are lazy","Its scope encompasses all fundamental questions — it continually evolves","It is not a real subject","Only experts can define it"], a:1},
+    {q:"'Speculative yet grounded' means philosophy:", o:["Is mere speculation without basis","Ventures beyond direct observation but is still anchored in reason","Only guesses","Contradicts science"], a:1},
+    {q:"According to Russell, philosophy helps people:", o:["Accept all traditions","Think clearly and rationally, questioning underlying assumptions","Avoid hard questions","Memorise important facts"], a:1},
+  ],
+  t2: [
+    {q:"The four modes of philosophy are:", o:["Deductive, inductive, abductive, analogical","Speculative, prescriptive, analytic, critical","Metaphysical, logical, ethical, aesthetic","Empirical, rational, intuitive, authoritative"], a:1},
+    {q:"The speculative mode of philosophy is associated with:", o:["Plato","Kant","Aristotle","Wittgenstein"], a:2},
+    {q:"The prescriptive mode of philosophy is associated with:", o:["Aristotle","Immanuel Kant","Descartes","Wittgenstein"], a:1},
+    {q:"The analytic mode of philosophy is associated with:", o:["Aristotle","Kant","Wittgenstein","Plato"], a:2},
+    {q:"The critical mode of philosophy is associated with:", o:["Wittgenstein","Aristotle","Immanuel Kant","Socrates"], a:2},
+    {q:"The speculative mode offers:", o:["Only ethical norms","The most general and comprehensive view of the universe","A narrow analysis of language","A critique of science only"], a:1},
+    {q:"The prescriptive mode prescribes:", o:["What the universe is made of","How human behaviour should be and provides norms and standards","How to analyse language","How to prove mathematical theorems"], a:1},
+    {q:"The analytic mode is concerned with:", o:["The origin of the universe","Moral standards","Clarifying meaning, definition, and language","Religious doctrines"], a:2},
+    {q:"The critical mode examines:", o:["Only logical fallacies","Foundations and presuppositions of claims in science, morality, religion","The beauty of language","God's existence alone"], a:1},
+    {q:"Kant's 'Critique of Pure Reason' is associated with which mode?", o:["Speculative","Prescriptive","Analytic","Critical"], a:3},
+    {q:"Which mode includes ethics and philosophy of education?", o:["Speculative","Prescriptive","Analytic","Critical"], a:1},
+    {q:"Aristotle called speculative philosophy:", o:["First philosophy","Pure logic","Philosophy of mind","Second-order philosophy"], a:0},
+    {q:"The analytic mode focuses on:", o:["Comprehensive worldviews","Prescribing moral norms","Meaning, definition, and verifiability","Religious experience"], a:2},
+    {q:"'What can I know?' best describes the question of which mode?", o:["Speculative","Prescriptive","Analytic","Critical"], a:3},
+    {q:"'What should I do?' best describes the question of which mode?", o:["Speculative","Prescriptive","Analytic","Critical"], a:1},
+    {q:"'What is the totality of being?' best describes which mode?", o:["Speculative","Prescriptive","Analytic","Critical"], a:0},
+    {q:"'What does this concept mean?' best describes which mode?", o:["Speculative","Prescriptive","Analytic","Critical"], a:2},
+    {q:"Philosophy of education belongs to which mode?", o:["Speculative","Prescriptive","Analytic","Critical"], a:1},
+    {q:"Social philosophy belongs to which mode?", o:["Speculative","Prescriptive","Analytic","Critical"], a:1},
+    {q:"Which mode questions the basis of scientific knowledge?", o:["Speculative","Prescriptive","Analytic","Critical"], a:3},
+    {q:"Kant's work is associated with which TWO modes?", o:["Speculative and Analytic","Prescriptive and Critical","Speculative and Critical","Analytic and Prescriptive"], a:1},
+    {q:"'What is real?' is a question most typical of which mode?", o:["Prescriptive","Analytic","Speculative","Critical"], a:2},
+    {q:"Philosophy of law belongs to which mode?", o:["Speculative","Prescriptive","Analytic","Critical"], a:1},
+    {q:"Which mode uses conceptual analysis as its primary tool?", o:["Speculative","Prescriptive","Analytic","Critical"], a:2},
+    {q:"The analytic mode was pioneered largely by:", o:["Aristotle","Kant","Wittgenstein and the Vienna Circle","Plato"], a:2},
+    {q:"'What norms should govern human conduct?' belongs to:", o:["Speculative mode","Prescriptive mode","Analytic mode","Critical mode"], a:1},
+    {q:"The speculative mode is sometimes called:", o:["Normative philosophy","First philosophy / metaphysics","Language philosophy","Critical theory"], a:1},
+    {q:"The critical mode examines the PRESUPPOSITIONS of:", o:["Only logic","Science, morality, and religion","Only language","Only art"], a:1},
+    {q:"Philosophy of language most naturally belongs to:", o:["Speculative mode","Prescriptive mode","Analytic mode","Critical mode"], a:2},
+  ],
+  t3: [
+    {q:"The four major branches of philosophy are:", o:["Science, religion, art, history","Metaphysics, epistemology, logic, and axiology","Politics, economics, sociology, psychology","Grammar, rhetoric, arithmetic, geometry"], a:1},
+    {q:"The Greek root 'Meta' in Metaphysics means:", o:["Love","After or beyond","Knowledge","Being"], a:1},
+    {q:"The sub-branch of metaphysics that studies 'being and existence' is:", o:["Cosmology","Theology","Ontology","Epistemology"], a:2},
+    {q:"Ontology is described as the:", o:["Study of values","Science of being","Theory of knowledge","Study of art"], a:1},
+    {q:"Cosmology deals with:", o:["Conceptions of God","Theories about the origin and development of the universe","The study of moral values","Language analysis"], a:1},
+    {q:"Theology as part of metaphysics deals with:", o:["Political systems","Conceptions of and about God","The beauty of nature","Rules of reasoning"], a:1},
+    {q:"Epistemology is the:", o:["Theory of value","Theory of knowledge","Theory of beauty","Theory of being"], a:1},
+    {q:"The Greek word 'episteme' means:", o:["Value","Being","Knowledge / understanding","Beauty"], a:2},
+    {q:"Skepticism asserts that:", o:["Knowledge is always absolute","People cannot acquire reliable knowledge","The senses are perfectly reliable","Authority is the best source of knowledge"], a:1},
+    {q:"'Axios' in Greek means:", o:["Knowledge","Worth or value","Reasoning","Being"], a:1},
+    {q:"The two main branches of axiology are:", o:["Logic and metaphysics","Ethics and aesthetics","Ontology and cosmology","Epistemology and logic"], a:1},
+    {q:"Ethics is described as the study of:", o:["What is beautiful","What makes actions right or wrong","The origin of the universe","The rules of valid argument"], a:1},
+    {q:"Aesthetics is the study of:", o:["What is morally right","What is beautiful, enjoyable, or tasteful","How we acquire knowledge","What ultimately exists"], a:1},
+    {q:"Logic is the branch of philosophy concerned with:", o:["The nature of God","Reasoning and distinguishing good from bad reasoning","The study of values","The theory of knowledge"], a:1},
+    {q:"Deductive logic proceeds from:", o:["Specific to general","General to specific (universal to particular)","Emotion to reason","Evidence to hypothesis"], a:1},
+    {q:"Inductive logic proceeds from:", o:["General to specific","Specific to general (particular to universal)","Major to minor premise","Conclusion to premise"], a:1},
+    {q:"'Every man is mortal; Socrates is a man; therefore Socrates is mortal' is an example of:", o:["Inductive logic","Deductive logic","Intuition","Empirical reasoning"], a:1},
+    {q:"Revelation as a source of knowledge:", o:["Can be proved empirically","Must be accepted by faith","Is based on the five senses","Comes from rational reasoning only"], a:1},
+    {q:"Empirical knowledge is derived from:", o:["God","Human perception and the five senses","Authority figures","Sudden insight"], a:1},
+    {q:"Intuition as a source of knowledge comes:", o:["Through a long process of reasoning","Suddenly and directly without reasoning","From authority","From the five senses"], a:1},
+    {q:"Which branch of philosophy asks 'What is beauty?'", o:["Epistemology","Metaphysics","Axiology (Aesthetics)","Logic"], a:2},
+    {q:"Ontology is sometimes called:", o:["The science of beauty","The science of being","The theory of knowledge","The study of morality"], a:1},
+    {q:"'Axios' is the Greek root of which branch?", o:["Metaphysics","Epistemology","Axiology","Logic"], a:2},
+    {q:"Which sub-branch of metaphysics deals with cause and effect?", o:["Ontology","Cosmology","Causality","Theology"], a:2},
+    {q:"The study of God's nature and existence falls under which sub-branch of metaphysics?", o:["Ontology","Causality","Cosmology","Theology"], a:3},
+    {q:"Scepticism challenges which branch of philosophy?", o:["Axiology","Logic","Epistemology","Metaphysics"], a:2},
+    {q:"'How do we distinguish valid from invalid reasoning?' is a question for:", o:["Epistemology","Metaphysics","Axiology","Logic"], a:3},
+    {q:"Authoritative knowledge comes from:", o:["Direct sensory experience","God or divine revelation","Experts, tradition, and textbooks","Sudden insight"], a:2},
+    {q:"Which branch of philosophy most directly addresses 'How should I behave?'", o:["Metaphysics","Epistemology","Ethics (Axiology)","Logic"], a:2},
+  ],
+  t4: [
+    {q:"A syllogism is a deductive argument consisting of:", o:["One premise and a conclusion","Three premises only","Two premises and a conclusion","Multiple conclusions"], a:2},
+    {q:"The three parts of a standard syllogism are:", o:["Subject, predicate, copula","Major premise, minor premise, conclusion","Antecedent, consequent, negation","Hypothesis, evidence, result"], a:1},
+    {q:"In a categorical syllogism, the major premise contains:", o:["The minor term","The major term (predicate of the conclusion)","The middle term only","The conclusion"], a:1},
+    {q:"The middle term in a syllogism:", o:["Appears in the conclusion","Appears in both premises but not the conclusion","Appears only in the minor premise","Appears only in the conclusion"], a:1},
+    {q:"A categorical proposition is a statement that:", o:["Uses if-then form","Affirms or denies something about all or part of a category","Uses either-or form","Contains a contradiction"], a:1},
+    {q:"'All S are P' is which type of categorical proposition?", o:["E (Universal Negative)","I (Particular Affirmative)","A (Universal Affirmative)","O (Particular Negative)"], a:2},
+    {q:"'No S are P' is which type of categorical proposition?", o:["A","E","I","O"], a:1},
+    {q:"'Some S are P' is which type of categorical proposition?", o:["A","E","I","O"], a:2},
+    {q:"'Some S are not P' is which type of categorical proposition?", o:["A","E","I","O"], a:3},
+    {q:"In Figure 1 of a syllogism, the middle term is:", o:["Predicate in both premises","Subject in major, predicate in minor","Subject in both premises","Predicate in major, subject in minor"], a:1},
+    {q:"In Figure 2, the middle term is:", o:["Subject in both","Predicate in both","Subject in major, predicate in minor","Predicate in major, subject in minor"], a:1},
+    {q:"In Figure 3, the middle term is:", o:["Predicate in both","Subject in both","Subject in major, predicate in minor","Predicate in major, subject in minor"], a:1},
+    {q:"In Figure 4, the middle term is:", o:["Subject in both","Predicate in both","Subject in major, predicate in minor","Predicate in major, subject in minor"], a:3},
+    {q:"A hypothetical syllogism uses:", o:["Either-or propositions","If-then propositions","All-are propositions","Neither-nor propositions"], a:1},
+    {q:"A disjunctive syllogism uses:", o:["If-then propositions","Either-or propositions","All-are propositions","Some-are propositions"], a:1},
+    {q:"The figure of a syllogism is determined by:", o:["The number of premises","The position of the middle term","The quality of the conclusion","The quantity of the subject"], a:1},
+    {q:"For a syllogism to be valid, the middle term must be:", o:["Distributed at least once","Only particular","Never distributed","Only universal"], a:0},
+    {q:"A syllogism with two negative premises:", o:["Is always valid","Draws a valid affirmative conclusion","Is always invalid — nothing follows","Is a hypothetical syllogism"], a:2},
+    {q:"If the major premise is 'All mammals are warm-blooded' and the minor is 'All dogs are mammals', the conclusion is:", o:["Some dogs are warm-blooded","No dogs are warm-blooded","All dogs are warm-blooded","Some dogs are not warm-blooded"], a:2},
+    {q:"'Either John is home or Mary is home; John is not home; therefore Mary is home' is a:", o:["Categorical syllogism","Hypothetical syllogism","Disjunctive syllogism","Modus Ponens"], a:2},
+    {q:"In a valid syllogism, the conclusion must follow:", o:["Probably from the premises","Necessarily from the premises","Inductively from observations","From one premise only"], a:1},
+    {q:"The 'major premise' always contains:", o:["The subject of the conclusion","The predicate of the conclusion (major term)","The middle term only","The minor term"], a:1},
+    {q:"The 'minor premise' always contains:", o:["The major term","The predicate of the conclusion","The subject of the conclusion (minor term)","Two middle terms"], a:2},
+    {q:"For a categorical syllogism to be valid, there must be exactly how many terms?", o:["Two","Three","Four","Five"], a:1},
+    {q:"The rule 'If both premises are particular, no conclusion follows' refers to:", o:["Figure rules","Rules of distribution","Rules of quantity","Rules of quality"], a:2},
+    {q:"'All philosophers are thinkers; Some students are philosophers; therefore some students are thinkers' is:", o:["Invalid — undistributed middle","Valid — follows from the premises","A hypothetical syllogism","An inductive argument"], a:1},
+    {q:"Which type of syllogism uses 'If P then Q' structure?", o:["Categorical","Disjunctive","Hypothetical","Analogical"], a:2},
+    {q:"In which figure is the middle term predicate in the major and subject in the minor?", o:["Figure 1","Figure 2","Figure 3","Figure 4"], a:3},
+    {q:"A syllogism in which the middle term is never distributed commits the fallacy of:", o:["Illicit major","Illicit minor","Undistributed middle","Two negative premises"], a:2},
+  ],
+  t5: [
+    {q:"Modus Ponens (MP) has the form:", o:["P→Q, Q / ∴ P","P→Q, P / ∴ Q","P→Q, ∼P / ∴ ∼Q","P→Q, ∼Q / ∴ ∼P"], a:1},
+    {q:"Modus Tollens (MT) has the form:", o:["P→Q, P / ∴ Q","P→Q, ∼P / ∴ ∼Q","P→Q, ∼Q / ∴ ∼P","P∨Q, ∼P / ∴ Q"], a:2},
+    {q:"Modus Ponens affirms:", o:["The consequent","The antecedent","The disjunction","The negation"], a:1},
+    {q:"Modus Tollens denies:", o:["The antecedent","The premise","The consequent","The conjunction"], a:2},
+    {q:"Hypothetical Syllogism (HS) has the form:", o:["P→Q, ∼Q / ∴ ∼P","P→Q, Q→R / ∴ P→R","P∨Q, ∼P / ∴ Q","P, Q / ∴ P∧Q"], a:1},
+    {q:"Disjunctive Syllogism (DS) has the form:", o:["P→Q, P / ∴ Q","P∧Q / ∴ P","P∨Q, ∼P / ∴ Q","P / ∴ P∨Q"], a:2},
+    {q:"Simplification allows us to infer from P∧Q:", o:["P∨Q","P only","Q only","Both P and ∼Q"], a:1},
+    {q:"Conjunction allows us to infer from P and Q separately:", o:["P∨Q","P→Q","P∧Q","∼P∧∼Q"], a:2},
+    {q:"The Addition rule (Generalisation) allows:", o:["P∧Q / ∴ P","P / ∴ P∨Q","P∨Q, ∼P / ∴ Q","P, Q / ∴ P∧Q"], a:1},
+    {q:"Proof by Contradiction (Reductio) uses:", o:["The Law of Identity","The Law of Excluded Middle","The Law of Non-Contradiction","Modus Tollens directly"], a:1},
+    {q:"The Converse Error is:", o:["Affirming the antecedent","Affirming the consequent — INVALID","Denying the antecedent","Denying the consequent"], a:1},
+    {q:"The Inverse Error is:", o:["Affirming the antecedent","Denying the consequent","Denying the antecedent — INVALID","Affirming the consequent"], a:2},
+    {q:"An argument with true premises and valid form is called:", o:["Inductive","Sound","Probable","Intuitive"], a:1},
+    {q:"The Constructive Dilemma combines:", o:["One conditional with a disjunction","Two conditionals with a conjunction of their antecedents","Two conditionals with a disjunction of their antecedents","Two disjunctions"], a:2},
+    {q:"Symbolic logic empowers step-by-step transformation through:", o:["Emotional reasoning","Specific inference rules","Inductive generalisation","Random selection of rules"], a:1},
+    {q:"P→Q, Q→R / ∴ P→R is:", o:["Modus Ponens","Modus Tollens","Hypothetical Syllogism","Disjunctive Syllogism"], a:2},
+    {q:"P∨Q, ∼P / ∴ Q is:", o:["Modus Ponens","Modus Tollens","Hypothetical Syllogism","Disjunctive Syllogism"], a:3},
+    {q:"From P∧Q, Simplification gives us:", o:["P∨Q","P (or Q)","P→Q","∼P∧Q"], a:1},
+    {q:"A 'non sequitur' in logic refers to:", o:["A valid argument","A conclusion that does not follow from the premises","A statement that is always true","A conjunction of premises"], a:1},
+    {q:"Symbolic logic is compared to a game where:", o:["Luck determines the outcome","Legal moves guarantee a true conclusion from true premises","Any conclusion can be reached","Rules do not matter"], a:1},
+    {q:"'If it rains, the ground is wet. The ground is not wet. Therefore it did not rain.' uses:", o:["Modus Ponens","Modus Tollens","Hypothetical Syllogism","Disjunctive Syllogism"], a:1},
+    {q:"'If studying leads to passing, and passing leads to graduation, then studying leads to graduation.' uses:", o:["Modus Ponens","Modus Tollens","Hypothetical Syllogism","Simplification"], a:2},
+    {q:"The symbol '∧' in logic means:", o:["Or (disjunction)","Not (negation)","And (conjunction)","If-then (conditional)"], a:2},
+    {q:"The symbol '∨' in logic means:", o:["And (conjunction)","Or (disjunction)","Not (negation)","If and only if"], a:1},
+    {q:"The symbol '→' in logic means:", o:["And","Or","If-then (conditional)","Not"], a:2},
+    {q:"The symbol '∼' or '¬' in logic means:", o:["And","Or","If-then","Not (negation)"], a:3},
+    {q:"Addition (Generalisation) states: from P, we can conclude:", o:["P∧Q","P only","P∨Q","∼P"], a:2},
+    {q:"The Constructive Dilemma form is:", o:["P∨Q, ∼P / ∴ Q","(P→Q)∧(R→S), P∨R / ∴ Q∨S","P→Q, Q→R / ∴ P→R","P∧Q / ∴ P"], a:1},
+    {q:"Which inference rule lets you combine two separate truths into a conjunction?", o:["Simplification","Addition","Conjunction","Modus Ponens"], a:2},
+  ],
+  t6: [
+    {q:"A fallacy is an error in reasoning that:", o:["Always makes an argument stronger","Renders an argument invalid or deceptively persuasive","Guarantees a true conclusion","Makes an argument inductive"], a:1},
+    {q:"Formal fallacies involve errors in:", o:["The content of the argument","The logical form/structure of the argument","The vocabulary used","The length of premises"], a:1},
+    {q:"Informal fallacies involve errors in:", o:["Logical structure","The content, context, or manner of the argument","Symbolic notation","The quantity of premises"], a:1},
+    {q:"Ad Hominem means:", o:["Appealing to authority","Attacking the person rather than the argument","A false dilemma","Begging the question"], a:1},
+    {q:"Straw Man fallacy involves:", o:["Attacking the person","Misrepresenting an opponent's position to make it easier to attack","Appealing to majority","Circular reasoning"], a:1},
+    {q:"Appeal to Authority (Ad Verecundiam) is a fallacy when:", o:["The authority is genuinely expert in the area","Authority is used inappropriately or outside their field","Evidence supports the claim","Logic confirms the conclusion"], a:1},
+    {q:"False Dilemma presents:", o:["Three or more accurate options","Only two options when more exist","A valid deductive argument","A sound argument"], a:1},
+    {q:"Slippery Slope claims that:", o:["All logic is invalid","One event will inevitably lead to extreme consequences","Evidence is always needed","Premises are irrelevant"], a:1},
+    {q:"Circular Reasoning (Begging the Question) occurs when:", o:["The argument has too many premises","The conclusion is used as a premise","The premises are all false","Logic is correctly applied"], a:1},
+    {q:"Hasty Generalisation draws:", o:["A narrow conclusion from many examples","A broad conclusion from too few examples","No conclusion at all","A valid deductive conclusion"], a:1},
+    {q:"Post Hoc ergo Propter Hoc means:", o:["After this, therefore because of this","Despite this, the result is that","For all, therefore for some","None of the above"], a:0},
+    {q:"Red Herring introduces:", o:["A valid counterargument","Irrelevant information to distract from the issue","A stronger premise","A supporting conclusion"], a:1},
+    {q:"Affirming the consequent (P→Q, Q / ∴ P) is a:", o:["Valid inference","Informal fallacy","Formal fallacy","Sound argument"], a:2},
+    {q:"Denying the antecedent (P→Q, ∼P / ∴ ∼Q) is a:", o:["Valid inference","Informal fallacy","Formal fallacy","Sound argument"], a:2},
+    {q:"Undistributed middle term is a:", o:["Informal fallacy","Formal fallacy","Valid inference rule","Sound argument"], a:1},
+    {q:"'You can't trust John's view on corruption — he was once arrested.' This is:", o:["Appeal to authority","Ad Hominem","False dilemma","Slippery slope"], a:1},
+    {q:"'If we allow gay marriage, next we'll allow people to marry animals.' This is:", o:["Straw Man","Ad Hominem","Slippery Slope","Post Hoc"], a:2},
+    {q:"'Either you're with us or against us.' This is:", o:["Red Herring","False Dilemma","Circular Reasoning","Hasty Generalisation"], a:1},
+    {q:"'God exists because the Bible says so, and the Bible is true because it is the word of God.' This is:", o:["Slippery Slope","Ad Hominem","False Dilemma","Circular Reasoning"], a:3},
+    {q:"'I ate fish yesterday and got sick, so fish made me sick.' This is:", o:["Hasty Generalisation","Post Hoc","Red Herring","Straw Man"], a:1},
+    {q:"'Appeal to Majority' (Ad Populum) argues that something is true because:", o:["Experts confirm it","Many people believe it","Logic confirms it","Evidence proves it"], a:1},
+    {q:"'Equivocation' as a fallacy involves:", o:["Using the same word with different meanings in the same argument","Attacking the person","Appealing to authority","Creating a false dilemma"], a:0},
+    {q:"'Tu Quoque' (Appeal to Hypocrisy) responds to criticism by:", o:["Providing evidence","Pointing out the critic does the same thing","Denying the premise","Attacking logic"], a:1},
+    {q:"'Gambler's Fallacy' incorrectly assumes:", o:["Rare events become more likely after a streak of them not occurring","All events are independent","Logic is unnecessary","All conclusions follow from premises"], a:0},
+    {q:"An argument that is designed to SEEM valid but is not is called:", o:["A sound argument","A sophism / fallacious argument","A cogent argument","A hypothetical syllogism"], a:1},
+    {q:"The 'Bandwagon Fallacy' is also known as:", o:["Ad Hominem","Ad Populum (Appeal to Majority)","Straw Man","Red Herring"], a:1},
+    {q:"'You can't criticise my diet — you're overweight too!' is an example of:", o:["Ad Hominem","Tu Quoque","Straw Man","False Dilemma"], a:1},
+    {q:"Which fallacy presents a watered-down version of an opponent's argument to make it easier to defeat?", o:["Ad Hominem","Circular Reasoning","Straw Man","Red Herring"], a:2},
+    {q:"'No true Scotsman would do that' (dismissing counterexamples by redefining the group) is an example of:", o:["Post Hoc","No True Scotsman fallacy (informal fallacy)","Undistributed Middle","False Dilemma"], a:1},
+  ],
+  t7: [
+    {q:"The three classical laws of thought were formulated by:", o:["Plato","Descartes","Aristotle","Kant"], a:2},
+    {q:"The Law of Identity states:", o:["Nothing can be both true and false","Every statement is true or false","A thing is identical to itself (A = A)","A true premise leads to a true conclusion"], a:2},
+    {q:"The Law of Non-Contradiction states:", o:["A thing is identical to itself","A proposition cannot be both true and false at the same time","Every proposition is either true or false","All premises must be true"], a:1},
+    {q:"The Law of Excluded Middle states:", o:["Nothing is true or false","A proposition is always false","Every proposition is either true or false — no middle ground","Contradictions are always valid"], a:2},
+    {q:"In symbolic logic, the Law of Identity is written as:", o:["¬(A ∧ ¬A)","A ∨ ¬A","P → P","P ∧ ¬P"], a:2},
+    {q:"In symbolic logic, the Law of Non-Contradiction is written as:", o:["P → P","A ∨ ¬A","¬(A ∧ ¬A)","P ∧ Q"], a:2},
+    {q:"In symbolic logic, the Law of Excluded Middle is written as:", o:["P → P","A ∨ ¬A","¬(A ∧ ¬A)","P ∧ ¬P"], a:1},
+    {q:"Intuitionists reject the Law of Excluded Middle because:", o:["It is logically invalid","It can prove the existence of objects without constructing one","It contradicts Modus Ponens","It is too simple"], a:1},
+    {q:"Proof by Contradiction is controversial because it relies on:", o:["The Law of Identity","The Law of Excluded Middle","The Law of Non-Contradiction","Modus Tollens"], a:1},
+    {q:"'Either it is raining or it is not raining' exemplifies:", o:["Law of Identity","Law of Non-Contradiction","Law of Excluded Middle","Modus Ponens"], a:2},
+    {q:"'This chair is this chair' exemplifies:", o:["Law of Non-Contradiction","Law of Excluded Middle","Law of Identity","Hypothetical Syllogism"], a:2},
+    {q:"'It is impossible for it to be both raining and not raining at the same time' exemplifies:", o:["Law of Identity","Law of Excluded Middle","Law of Non-Contradiction","Modus Tollens"], a:2},
+    {q:"Which law governs the principle that no statement can be self-contradictory?", o:["Law of Identity","Law of Non-Contradiction","Law of Excluded Middle","Hypothetical Syllogism"], a:1},
+    {q:"Which law is foundational to Proof by Contradiction?", o:["Law of Identity","Law of Non-Contradiction","Law of Excluded Middle","Modus Ponens"], a:2},
+    {q:"The three laws of thought are described as:", o:["Optional guidelines","Foundational laws that govern all rational thought","Only applicable to mathematics","Informal heuristics"], a:1},
+    {q:"P → P as a logical form corresponds to:", o:["Modus Ponens","Law of Identity","Law of Excluded Middle","Law of Non-Contradiction"], a:1},
+    {q:"A ∨ ¬A as a logical form corresponds to:", o:["Law of Identity","Law of Non-Contradiction","Law of Excluded Middle","Modus Tollens"], a:2},
+    {q:"¬(A ∧ ¬A) as a logical form corresponds to:", o:["Law of Identity","Law of Non-Contradiction","Law of Excluded Middle","Constructive Dilemma"], a:1},
+    {q:"Which law says the meaning of a term must remain constant throughout an argument?", o:["Law of Excluded Middle","Law of Non-Contradiction","Law of Identity","Modus Ponens"], a:2},
+    {q:"Which law prevents true contradictions?", o:["Law of Excluded Middle","Law of Identity","Law of Non-Contradiction","Disjunctive Syllogism"], a:2},
+    {q:"The Law of Identity ensures that terms in an argument:", o:["Change meaning as needed","Remain constant in meaning throughout the argument","Are always universal","Are defined by authority"], a:1},
+    {q:"Aristotle's three laws of thought are sometimes called:", o:["Axioms of arithmetic","The three fundamental laws of logic","The inductive principles","The four laws of reason"], a:1},
+    {q:"If we use Proof by Contradiction and assume ∼P, and derive a contradiction, we conclude:", o:["∼P is true","P is true","P might be true","Nothing can be concluded"], a:1},
+    {q:"The Law of Non-Contradiction says P and ∼P:", o:["Can both be true","Cannot both be true at the same time","Are both always false","Can both be false"], a:1},
+    {q:"'Either the statement is true or false — there is no third option' summarises:", o:["Law of Identity","Law of Non-Contradiction","Law of Excluded Middle","Modus Ponens"], a:2},
+    {q:"Which law supports the principle of bivalence (every statement is either true or false)?", o:["Law of Identity","Law of Non-Contradiction","Law of Excluded Middle","Hypothetical Syllogism"], a:2},
+    {q:"Intuitionists in mathematics reject the Law of Excluded Middle particularly in:", o:["Simple arithmetic","Infinite mathematical domains where existence cannot be constructed","Geometry","Symbolic logic generally"], a:1},
+    {q:"The Law of Identity, when applied to propositions, means:", o:["Every proposition is tautological","If a proposition is true, it is true: P→P","All propositions are self-evident","Propositions must be empirical"], a:1},
+    {q:"Which law is most relevant to avoiding equivocation fallacies?", o:["Law of Excluded Middle","Law of Non-Contradiction","Law of Identity","Modus Tollens"], a:2},
+  ],
+  t8: [
+    {q:"An argument in logic is:", o:["A heated disagreement","A group of statements where one follows from the others","A single premise","A definition"], a:1},
+    {q:"In an argument, premises are:", o:["The conclusions that follow","The statements that provide support for the conclusion","Always false","Irrelevant statements"], a:1},
+    {q:"A valid deductive argument is one where:", o:["All premises are true","If the premises are true, the conclusion must be true","The conclusion is always true","The premises are never true"], a:1},
+    {q:"A sound argument is:", o:["Valid only","Valid AND all premises are actually true","Strong AND premises are probably true","Any argument with a true conclusion"], a:1},
+    {q:"A strong inductive argument is one where:", o:["The conclusion necessarily follows","If premises are true, the conclusion is probably true","The premises are always false","The conclusion is universal"], a:1},
+    {q:"A cogent argument is:", o:["Valid only","Strong AND all premises are actually true","Deductive only","Any sound argument"], a:1},
+    {q:"Deductive arguments aim at:", o:["Probable conclusions","Necessary conclusions","Possible conclusions","Inductive conclusions"], a:1},
+    {q:"Inductive arguments aim at:", o:["Certain conclusions","Necessary conclusions","Probable conclusions","Definitive proofs"], a:2},
+    {q:"'All observed swans have been white; therefore all swans are white' is:", o:["Deductive reasoning","Inductive reasoning","Modus Ponens","Hypothetical Syllogism"], a:1},
+    {q:"'If it rains, the ground gets wet. It rained. Therefore the ground is wet.' is:", o:["Inductive reasoning","Deductive reasoning — Modus Ponens","Invalid reasoning","Circular reasoning"], a:1},
+    {q:"An argument can be valid yet:", o:["Always sound","Have false premises (and hence unsound)","Never be inductive","Have no conclusion"], a:1},
+    {q:"Which is NOT a property of deductive arguments?", o:["Validity","Soundness","Probability-based conclusion","Certainty of conclusion"], a:2},
+    {q:"The premises of an argument:", o:["Must always be true","Are claimed to support the conclusion","Cannot be questioned","Must be observations"], a:1},
+    {q:"To evaluate an argument, we examine:", o:["The personality of the arguer","Both the truth of the premises and the validity of the form","Only the conclusion","Only emotional appeal"], a:1},
+    {q:"An argument with at least one false premise but valid form is:", o:["Sound","Invalid","Valid but unsound","Cogent"], a:2},
+    {q:"Convergent arguments are those where:", o:["Each premise independently supports the conclusion","Premises support each other before reaching the conclusion","The conclusion comes before the premises","No premises are given"], a:0},
+    {q:"Linked arguments are those where:", o:["Each premise independently supports the conclusion","Premises work together jointly to support the conclusion","No premises are connected","The conclusion is always negative"], a:1},
+    {q:"A deductive argument where the form is invalid is called:", o:["Unsound","Uncogent","Invalid","Strong"], a:2},
+    {q:"An inductive argument that is weak AND has false premises is:", o:["Valid","Sound","Uncogent","Cogent"], a:2},
+    {q:"Which best describes a 'non-argument'?", o:["A set of statements that includes premises and a conclusion","A set of statements that does not attempt to prove anything","An invalid deductive argument","An uncogent inductive argument"], a:1},
+    {q:"An argument indicator word that signals a PREMISE is:", o:["Therefore","Hence","Because / Since","Consequently"], a:2},
+    {q:"An argument indicator word that signals a CONCLUSION is:", o:["Because","Since","For","Therefore / Hence"], a:3},
+    {q:"If an argument is sound, it must also be:", o:["Cogent","Strong","Valid","Inductive"], a:2},
+    {q:"Which combination correctly describes inductive reasoning?", o:["Necessary conclusion, certainty","Probable conclusion, goes beyond what premises strictly prove","Always false premises","Universal statements only"], a:1},
+    {q:"A deductive argument with a false conclusion must have:", o:["A false premise OR an invalid form","A valid form and true premises","Only true premises","No conclusion"], a:0},
+    {q:"Which type of argument is used in scientific generalisation?", o:["Deductive","Inductive","Hypothetical syllogism","Disjunctive syllogism"], a:1},
+    {q:"The difference between 'validity' and 'truth' in logic is:", o:["They are the same thing","Validity concerns the form of reasoning; truth concerns statements' correspondence to facts","Validity is about induction; truth is about deduction","Truth is about form; validity is about content"], a:1},
+    {q:"'All bachelors are unmarried men.' Is this an argument?", o:["Yes, it is an argument","No — it is a definition or analytic statement, not an argument","Yes, it uses deductive reasoning","Yes, it is an inductive argument"], a:1},
+    {q:"An argument where each premise independently supports the conclusion is called:", o:["Linked","Convergent","Deductive","Hypothetical"], a:1},
+  ],
+  t9: [
+    {q:"Critical thinking is the ability to:", o:["Memorise all facts","Objectively analyse and evaluate an issue to form a judgement","Accept all claims without question","Only use deductive logic"], a:1},
+    {q:"Creative thinking involves:", o:["Reproducing existing knowledge","Generating novel ideas and original solutions","Only logical deduction","Memorising formulas"], a:1},
+    {q:"Divergent thinking produces:", o:["One correct answer","Many possible ideas and answers","Only deductive conclusions","Strict logical proofs"], a:1},
+    {q:"Convergent thinking produces:", o:["Many possible answers","One correct or best answer","Random associations","Emotional responses"], a:1},
+    {q:"William Perry's model describes how:", o:["Fallacies develop","Cognitive development progresses in four stages","Syllogisms are constructed","Symbolic logic works"], a:1},
+    {q:"Perry's Stage 1 (Dualism) sees the world as:", o:["Complex and multi-faceted","Black and white — right answers exist for everything","Relative and subjective","Committed to uncertainty"], a:1},
+    {q:"Perry's Stage 2 (Multiplicity) recognises:", o:["Only one valid view","That opinions differ and all views seem equally valid","That some views are better evidenced","Personal commitment to values"], a:1},
+    {q:"Perry's Stage 3 (Relativism) understands that:", o:["All views are equal","Some views are better supported; knowledge is contextual","The world is black and white","Personal commitment is wrong"], a:1},
+    {q:"Perry's Stage 4 (Commitment within Relativism) involves:", o:["Rejecting all values","Making personal commitments based on evidence while acknowledging uncertainty","Returning to dualism","Accepting all views as equally valid"], a:1},
+    {q:"A critical thinker questions:", o:["Nothing","Only others' ideas","Assumptions, evidence, and the quality of reasoning","Only mathematical proofs"], a:2},
+    {q:"Which of the following is a key skill of critical thinking?", o:["Rote memorisation","Blind acceptance of authority","Evaluation and inference","Random guessing"], a:2},
+    {q:"Philosophy contributes to critical thinking by:", o:["Providing absolute answers","Teaching methods of argumentation, logical analysis, and fallacy detection","Discouraging questioning","Limiting thought to tradition"], a:1},
+    {q:"In Perry's model, a student who says 'everyone has their own truth' is in:", o:["Stage 1 — Dualism","Stage 2 — Multiplicity","Stage 3 — Relativism","Stage 4 — Commitment"], a:1},
+    {q:"In Perry's model, a student who commits to an evidence-based view while acknowledging uncertainty is in:", o:["Stage 1","Stage 2","Stage 3","Stage 4"], a:3},
+    {q:"Brainstorming is an example of:", o:["Convergent thinking","Deductive reasoning","Divergent/creative thinking","Fallacious reasoning"], a:2},
+    {q:"Critical thinking differs from creative thinking in that critical thinking:", o:["Generates ideas","Evaluates and analyses existing ideas and arguments","Always produces creative output","Avoids logic"], a:1},
+    {q:"'Self-regulation' as a critical thinking skill involves:", o:["Ignoring feedback","Monitoring and correcting one's own reasoning","Accepting all conclusions","Following authority blindly"], a:1},
+    {q:"'Explanation' as a critical thinking skill involves:", o:["Making random guesses","Stating and justifying reasoning and conclusions clearly","Avoiding argument","Memorising definitions"], a:1},
+    {q:"Philosophy of education draws most directly from which mode of philosophy?", o:["Speculative","Prescriptive","Analytic","Critical"], a:1},
+    {q:"A student who believes there is always one right answer for every question is in Perry's:", o:["Stage 4","Stage 3","Stage 2","Stage 1"], a:3},
+    {q:"Which of the following best characterises a Stage 1 (Dualism) thinker?", o:["Considers multiple perspectives","Expects a single right answer for all questions","Commits to a personal view","Sees all views as equally valid"], a:1},
+    {q:"Which cognitive stage involves recognising that knowledge is contextual?", o:["Dualism","Multiplicity","Relativism","None"], a:2},
+    {q:"'Metacognition' refers to:", o:["Creative thinking techniques","Thinking about one's own thinking processes","Memorising philosophy terms","Formal logic skills"], a:1},
+    {q:"Mind mapping is an example of which type of thinking?", o:["Convergent thinking","Deductive reasoning","Divergent/creative thinking","Critical analysis"], a:2},
+    {q:"In Perry's model, 'Commitment within Relativism' means:", o:["Rejecting all values","Returning to absolute thinking","Committing to well-considered positions while accepting uncertainty","Believing everything is relative with no personal stance"], a:2},
+    {q:"Philosophy's contribution to critical thinking includes:", o:["Providing all the answers","Teaching argumentation, fallacy detection, and logical analysis","Eliminating the need for evidence","Promoting blind acceptance of tradition"], a:1},
+    {q:"The ability to 'interpret' as a critical thinking skill means:", o:["Making up explanations","Accurately understanding and expressing the meaning of information","Blindly accepting what is written","Avoiding analysis"], a:1},
+    {q:"Creative and critical thinking are DIFFERENT in that:", o:["They use identical processes","Creative generates ideas; critical evaluates and analyses them","Critical is less important","Creative thinking uses logic exclusively"], a:1},
+    {q:"'Inference' as a critical thinking skill involves:", o:["Memorising conclusions","Drawing reasonable conclusions from available evidence","Accepting any claim","Avoiding reasoning"], a:1},
+  ],
+  t10: [
+    {q:"Both philosophy and religion address:", o:["Only scientific questions","Fundamental questions about existence, morality, and purpose","Only aesthetic questions","Only political questions"], a:1},
+    {q:"Religion relies primarily on:", o:["Reason and argument","Faith, revelation, and authority","Inductive logic","Axiomatic proofs"], a:1},
+    {q:"Philosophy relies primarily on:", o:["Faith and scripture","Tradition and authority","Reason, argument, and critical examination","Mystical experience"], a:2},
+    {q:"Philosophy of Religion examines:", o:["Only scientific claims","God's existence, the problem of evil, religious language, and the nature of faith","Only ethical theories","Only aesthetic judgements"], a:1},
+    {q:"The 'Problem of Evil' asks:", o:["Why is there beauty in the world?","If God is all-good and all-powerful, why does evil exist?","How do we know God exists?","What is the meaning of faith?"], a:1},
+    {q:"The Ontological Argument for God's existence argues from:", o:["The existence of order in the universe","The concept of God alone (God's nature/definition)","Moral necessity","Empirical observation"], a:1},
+    {q:"The Cosmological Argument argues from:", o:["The concept of God","The existence and order of the universe to a First Cause","Religious experience","Moral values"], a:1},
+    {q:"The Teleological Argument argues from:", o:["God's definition","The design and purpose in nature pointing to a Designer","Moral obligation","Religious authority"], a:1},
+    {q:"Agnosticism is the view that:", o:["God definitely exists","God definitely does not exist","We cannot know whether God exists","Religion is false"], a:2},
+    {q:"Atheism is the view that:", o:["God exists","God probably exists","God does not exist","We cannot know about God"], a:2},
+    {q:"Theism is the view that:", o:["God does not exist","God exists","We cannot know about God","Religion is irrational"], a:1},
+    {q:"Philosophy of Religion is a branch of:", o:["Metaphysics only","Epistemology only","Both metaphysics and epistemology","Axiology only"], a:2},
+    {q:"'Is religious belief rational?' is a question studied in:", o:["Physics","Philosophy of Religion","Aesthetics","Symbolic Logic"], a:1},
+    {q:"The relationship between faith and reason is discussed in:", o:["Formal logic only","Philosophy of Religion","Aesthetics","Cosmology only"], a:1},
+    {q:"What distinguishes philosophical inquiry about religion from theological inquiry?", o:["Nothing — they are identical","Philosophy uses reason and argument; theology accepts faith as its starting point","Theology questions all claims; philosophy accepts them","Philosophy is anti-religious"], a:1},
+    {q:"A philosopher studying whether prayer can be scientifically verified is engaging in:", o:["Pure theology","Philosophy of Religion / Epistemology","Aesthetics","Symbolic Logic"], a:1},
+    {q:"Religious experience as a source of knowledge falls under which branch?", o:["Axiology","Logic","Epistemology","None"], a:2},
+    {q:"Revelation as a source of knowledge is accepted:", o:["Through empirical testing","By faith; cannot be empirically proved or disproved","Through rational argument alone","Through sensory experience"], a:1},
+    {q:"The question 'What are God's attributes?' falls under:", o:["Epistemology","Aesthetics","Theology/Metaphysics","Logic"], a:2},
+    {q:"'Why does a good God permit suffering?' is:", o:["An aesthetic question","The Problem of Evil in Philosophy of Religion","A logical fallacy","An inductive argument"], a:1},
+    {q:"'Fideism' is the view that:", o:["Faith must be guided by reason","Faith is independent of and superior to reason","Religion and philosophy are identical","Science disproves religion"], a:1},
+    {q:"The moral argument for God's existence claims:", o:["God can be proved by the senses","The existence of objective moral values requires a divine lawgiver","Science proves God exists","Religious experience is infallible"], a:1},
+    {q:"A philosopher who argues religion and reason are COMPATIBLE holds:", o:["The fideist position","The rationalist religious position (faith seeks understanding)","The atheist position","The agnostic position"], a:1},
+    {q:"Mystical experience as evidence for God's existence is examined in:", o:["Aesthetics","Axiology","Philosophy of Religion / Epistemology","Symbolic Logic"], a:2},
+    {q:"The question 'What happens after death?' falls most under:", o:["Axiology","Metaphysics","Logic","Aesthetics"], a:1},
+    {q:"Philosophy questions religious claims using:", o:["Only scripture","Reason, logical analysis, and evidence evaluation","Only empirical data","Only authority"], a:1},
+    {q:"The cosmological argument is also known as:", o:["The Design Argument","The First Cause Argument","The Moral Argument","The Ontological Argument"], a:1},
+    {q:"The teleological argument is also called:", o:["The First Cause Argument","The Moral Argument","The Design Argument","The Ontological Argument"], a:2},
+    {q:"Anselm of Canterbury is associated with which argument for God?", o:["Cosmological","Teleological","Ontological","Moral"], a:2},
+  ],
+  t11: [
+    {q:"Philosophy's impact on education includes determining:", o:["Only school timetables","Aims, curriculum content, teaching methods, and evaluation","Only examination formats","Physical infrastructure"], a:1},
+    {q:"Philosophy of science examines:", o:["Only scientific facts","Methods, assumptions, and limits of scientific knowledge","Only experimental results","Only mathematical proofs"], a:1},
+    {q:"Political philosophy questions:", o:["Only economic theories","Justice, rights, governance, and the legitimacy of authority","Only foreign policy","Only military strategy"], a:1},
+    {q:"Aesthetics shapes:", o:["Scientific discovery","How we create and appreciate beauty","Political systems","Only education"], a:1},
+    {q:"Ethics provides:", o:["Artistic frameworks","Frameworks for determining right from wrong","Scientific methods","Economic policies"], a:1},
+    {q:"Philosophy is described as indispensable to human progress because:", o:["It only describes how things are","It asks how things ought to be — a normative enterprise","It replaces science","It is purely theoretical"], a:1},
+    {q:"Philosophy of education draws its aims primarily from:", o:["Aesthetics","Metaphysics","Ethics and axiology","Pure logic alone"], a:2},
+    {q:"The branch of philosophy most directly concerned with human rights is:", o:["Aesthetics","Epistemology","Political Philosophy (Axiology/Ethics)","Symbolic Logic"], a:2},
+    {q:"Philosophy contributes to science by:", o:["Running experiments","Questioning assumptions and examining limits of knowledge","Producing lab results","Teaching mathematical formulae"], a:1},
+    {q:"The study of justice is primarily a concern of:", o:["Metaphysics","Epistemology","Political Philosophy","Cosmology"], a:2},
+    {q:"Philosophy affects personal life by:", o:["Only academic study","Guiding self-understanding, decision-making, and the pursuit of the good life","Only religious practice","Only professional work"], a:1},
+    {q:"'The unexamined life is not worth living' (Socrates) reflects philosophy's role in:", o:["Scientific discovery","Personal reflection and moral self-improvement","Political governance","Aesthetic appreciation"], a:1},
+    {q:"Philosophy's role in culture includes:", o:["Determining economic output","Shaping values, traditions, and how communities understand themselves","Only producing art","Only religious rituals"], a:1},
+    {q:"Ethics is most directly applied when:", o:["Solving mathematical equations","Making moral decisions about right and wrong action","Appreciating music","Studying the origin of the universe"], a:1},
+    {q:"Logic supports human existence by:", o:["Making life emotional","Providing tools for clear and valid reasoning in all fields","Replacing experience","Avoiding all argument"], a:1},
+    {q:"The impact of philosophy on law includes:", o:["Writing specific laws","Providing foundations of justice, rights, and legal philosophy","Only court procedures","Only criminal law"], a:1},
+    {q:"Philosophy of language examines:", o:["Only grammar rules","How language works, means, and relates to reality","Only literary styles","Only foreign languages"], a:1},
+    {q:"Applied ethics includes areas such as:", o:["Symbolic logic only","Medical ethics, environmental ethics, and business ethics","Only meta-ethics","Only theoretical ethics"], a:1},
+    {q:"Which philosophical branch most directly addresses the question 'What is a just society?'", o:["Epistemology","Metaphysics","Political philosophy","Aesthetics"], a:2},
+    {q:"Philosophy remains relevant today because:", o:["Technology has replaced it","Fundamental questions about existence, knowledge, and value are perennial","Science answers everything","Religion covers all questions"], a:1},
+    {q:"'Philosophy of mind' examines:", o:["How the brain is structured physically","The nature of consciousness, mental states, and the mind-body relationship","Only emotions","Only memory and forgetting"], a:1},
+    {q:"'Environmental ethics' is an example of:", o:["Pure theoretical ethics","Applied ethics — applying moral principles to environmental issues","Metaethics","Aesthetic judgement"], a:1},
+    {q:"The idea that humans are rational, moral, and meaning-seeking beings is central to:", o:["Symbolic logic","Philosophy's contribution to understanding human nature","Pure mathematics","Scientific biology only"], a:1},
+    {q:"Which of the following best shows philosophy's practical impact?", o:["A mathematician solving an equation","A judge applying principles of justice drawn from legal philosophy","A scientist running an experiment","An artist painting a picture"], a:1},
+    {q:"Philosophy of history asks:", o:["Only when events happened","What is the nature of historical knowledge and whether history has direction or purpose","Only who won wars","Only which dates are accurate"], a:1},
+  ],
+};
+
+// ══════════ FLASHCARD DATA ══════════
+const FLASHCARDS = [
+  {t:'t1', q:'What are the two Greek roots of "philosophy"?', a:'"Philo" (love) and "Sophia" (wisdom) — meaning "love of wisdom."'},
+  {t:'t1', q:'Name 4 characteristics of philosophy.', a:'Rational/Critical · Systematic/Coherent · Normative/Evaluative · Universal/Foundational (+ Dialectical, Reflective, Speculative, Practical)'},
+  {t:'t1', q:'How does Carter Good define philosophy?', a:'A science that organises and systematises all fields of knowledge — comprising logic, ethics, aesthetics, metaphysics, and epistemology.'},
+  {t:'t2', q:'Name the four modes of philosophy.', a:'Speculative · Prescriptive · Analytic · Critical'},
+  {t:'t2', q:'Which philosopher is associated with the Speculative mode?', a:'Aristotle (called it "first philosophy")'},
+  {t:'t2', q:'Which philosopher is associated with the Analytic mode?', a:'Ludwig Wittgenstein'},
+  {t:'t2', q:'Which philosopher is associated with the Critical mode?', a:'Immanuel Kant (Critique of Pure Reason)'},
+  {t:'t2', q:'What does the Prescriptive mode do?', a:'Prescribes what human behaviour should be — provides norms and standards. Includes ethics, social philosophy, philosophy of education.'},
+  {t:'t3', q:'Name the four major branches of philosophy.', a:'Metaphysics · Epistemology · Axiology · Logic'},
+  {t:'t3', q:'What are the sub-branches of Metaphysics?', a:'Ontology (being) · Cosmology (universe) · Causality (cause & effect) · Theology (God)'},
+  {t:'t3', q:'Name the five sources of knowledge in Epistemology.', a:'Revelation · Empirical · Authoritative · Rational · Intuition'},
+  {t:'t3', q:'What are the two branches of Axiology?', a:'Ethics (what is right/wrong) and Aesthetics (what is beautiful)'},
+  {t:'t3', q:'What is Deductive vs. Inductive logic?', a:'Deductive: General → Specific (necessary conclusion). Inductive: Specific → General (probable conclusion).'},
+  {t:'t4', q:'What is a syllogism?', a:'A deductive argument with TWO premises and a conclusion. The conclusion follows necessarily from the premises.'},
+  {t:'t4', q:'What are the four categorical proposition types?', a:'A = Universal Affirmative ("All S are P") · E = Universal Negative ("No S are P") · I = Particular Affirmative ("Some S are P") · O = Particular Negative ("Some S are not P")'},
+  {t:'t4', q:'What determines the figure of a syllogism?', a:'The POSITION of the middle term (M) in the two premises.'},
+  {t:'t4', q:'In Figure 1, where is the middle term?', a:'Subject in the major premise, Predicate in the minor premise.'},
+  {t:'t5', q:'State Modus Ponens.', a:'P→Q, P / ∴ Q (Affirm the antecedent → conclude the consequent)'},
+  {t:'t5', q:'State Modus Tollens.', a:'P→Q, ∼Q / ∴ ∼P (Deny the consequent → deny the antecedent)'},
+  {t:'t5', q:'State Hypothetical Syllogism.', a:'P→Q, Q→R / ∴ P→R'},
+  {t:'t5', q:'State Disjunctive Syllogism.', a:'P∨Q, ∼P / ∴ Q'},
+  {t:'t5', q:'What is the Converse Error?', a:'Affirming the consequent: P→Q, Q / ∴ P — INVALID.'},
+  {t:'t5', q:'What is the Inverse Error?', a:'Denying the antecedent: P→Q, ∼P / ∴ ∼Q — INVALID.'},
+  {t:'t6', q:'What is a fallacy?', a:'An error in reasoning that renders an argument invalid or deceptively persuasive without logical soundness.'},
+  {t:'t6', q:'Difference: Formal vs. Informal fallacy?', a:'Formal = error in logical structure/form. Informal = error in content, context, or manner.'},
+  {t:'t6', q:'Name 5 informal fallacies.', a:'Ad Hominem · Straw Man · False Dilemma · Slippery Slope · Circular Reasoning · Hasty Generalisation · Post Hoc · Red Herring'},
+  {t:'t6', q:'What is Ad Hominem?', a:'Attacking the person making the argument rather than the argument itself.'},
+  {t:'t7', q:'State the Law of Identity.', a:'A thing is identical to itself: A = A. In logic: P → P.'},
+  {t:'t7', q:'State the Law of Non-Contradiction.', a:'A proposition cannot be both true and false at the same time: ¬(A ∧ ¬A).'},
+  {t:'t7', q:'State the Law of Excluded Middle.', a:'Every proposition is either true or false — no third option: A ∨ ¬A.'},
+  {t:'t7', q:'Why do Intuitionists reject the Law of Excluded Middle?', a:'It can prove the existence of mathematical objects without constructing one.'},
+  {t:'t8', q:'Difference between valid and sound argument?', a:'Valid = correct form (if premises true, conclusion must be true). Sound = valid AND all premises are actually true.'},
+  {t:'t8', q:'Difference between strong and cogent argument?', a:'Strong (inductive) = if premises true, conclusion is probably true. Cogent = strong AND premises are actually true.'},
+  {t:'t9', q:"Name Perry's four stages of cognitive development.", a:'Stage 1: Dualism · Stage 2: Multiplicity · Stage 3: Relativism · Stage 4: Commitment within Relativism'},
+  {t:'t9', q:'What is the difference between divergent and convergent thinking?', a:'Divergent = many possible ideas (creative). Convergent = one correct answer (analytical).'},
+  {t:'t10', q:'How does philosophy differ from religion in method?', a:'Religion uses faith, revelation, and authority. Philosophy uses reason, argument, and critical examination.'},
+  {t:'t10', q:'What is the Problem of Evil?', a:'If God is all-good and all-powerful, why does evil exist? A central question in Philosophy of Religion.'},
+  {t:'t11', q:'Name 4 areas of human life impacted by philosophy.', a:'Education · Ethics & moral life · Science · Politics · Culture & art · Personal life'},
+  {t:'t11', q:"What does Socrates' 'The unexamined life is not worth living' mean for philosophy?", a:'Philosophy is essential for personal reflection, moral growth, and living a meaningful human life.'},
+];
+
+// ══════════ STATE ══════════
+let currentTopic = 't1';
+let quizQuestions = [];
+let quizIdx = 0;
+let quizAnswered = {};
+let quizWrong = []; // track wrong answers for review
+let fcIdx = 0;
+let fcPool = [...FLASHCARDS];
+let fcFlipped = false;
+let chatHistory = [];
+let totalAnswered = 0, totalCorrect = 0;
+let topicStats = {};
+TOPICS.forEach(t => topicStats[t.id] = {answered:0, correct:0});
+
+// Streak tracking
+let currentStreak = 0;
+let bestStreak = 0;
+
+// Timer
+let timerInterval = null;
+let timerSeconds = 0;
+let timerPerQ = 0;
+
+// Dark mode
+let darkMode = false;
+
+// Explain cache
+const explainCache = {};
+
+// ══════════ INIT ══════════
+window.onload = () => {
+  buildTopicList();
+  buildTopicSelects();
+  showNotes('t1');
+  initFlashcards();
+  renderProgress();
+};
+
+function buildTopicList() {
+  const list = document.getElementById('topic-list');
+  list.innerHTML = TOPICS.map(t => `
+    <div class="topic-item ${t.id === currentTopic ? 'active' : ''}" id="titem-${t.id}" onclick="showNotes('${t.id}')">
+      <span class="t-num">${t.id.replace('t','')}</span>
+      ${t.title}
+    </div>
+  `).join('');
+}
+
+function buildTopicSelects() {
+  const qSel = document.getElementById('quiz-topic-sel');
+  const fcSel = document.getElementById('fc-topic-sel');
+  TOPICS.forEach(t => {
+    qSel.innerHTML += `<option value="${t.id}">${t.id.replace('t','Topic ')} – ${t.title}</option>`;
+    fcSel.innerHTML += `<option value="${t.id}">${t.id.replace('t','Topic ')} – ${t.title}</option>`;
+  });
+}
+
+// ══════════ TABS ══════════
+function switchTab(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  event.target.classList.add('active');
+  if(name === 'progress') renderProgress();
+}
+
+// ══════════ NOTES ══════════
+function showNotes(id) {
+  currentTopic = id;
+  document.querySelectorAll('.topic-item').forEach(el => el.classList.remove('active'));
+  const item = document.getElementById('titem-' + id);
+  if(item) item.classList.add('active');
+
+  const data = NOTES[id];
+  if(!data) return;
+
+  const content = document.getElementById('notes-content');
+  let html = `<h2>${data.heading}</h2>`;
+  data.sections.forEach(s => {
+    html += `<h3>${s.h}</h3>${s.body}`;
+  });
+  html += `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;">
+      <button class="ai-btn" onclick="openExplain('${id}','simple')">
+        <span>💡</span> Simple Explanation
+      </button>
+      <button class="ai-btn" style="background:#2d5a27;" onclick="openExplain('${id}','examples')">
+        <span>🌍</span> Real-World Examples
+      </button>
+      <button class="ai-btn" style="background:#4a2d8a;" onclick="openExplain('${id}','terms')">
+        <span>📖</span> Key Terms Glossary
+      </button>
+      <button class="ai-btn" style="background:#8a2d2d;" onclick="openExplain('${id}','traps')">
+        <span>⚠️</span> Exam Traps
+      </button>
+    </div>
+    <div class="explain-panel" id="explain-panel-${id}">
+      <div class="explain-close" onclick="closeExplain('${id}')">
+        <span>✨ AI Deep Explanation</span><span>✕ Close</span>
+      </div>
+      <div class="explain-tabs" id="explain-tabs-${id}">
+        <button class="explain-tab" data-pane="simple" onclick="switchExplainTab('${id}','simple',this)">💡 Simple</button>
+        <button class="explain-tab" data-pane="examples" onclick="switchExplainTab('${id}','examples',this)">🌍 Examples</button>
+        <button class="explain-tab" data-pane="terms" onclick="switchExplainTab('${id}','terms',this)">📖 Key Terms</button>
+        <button class="explain-tab" data-pane="traps" onclick="switchExplainTab('${id}','traps',this)">⚠️ Exam Traps</button>
+      </div>
+      <div class="explain-body" id="explain-body-${id}">
+        <div class="explain-pane" id="explain-pane-${id}-simple"></div>
+        <div class="explain-pane" id="explain-pane-${id}-examples"></div>
+        <div class="explain-pane" id="explain-pane-${id}-terms"></div>
+        <div class="explain-pane" id="explain-pane-${id}-traps"></div>
+      </div>
+    </div>
+  `;
+  content.innerHTML = html;
+}
+
+function closeExplain(id) {
+  const panel = document.getElementById('explain-panel-' + id);
+  if(panel) panel.classList.remove('visible');
+}
+
+function switchExplainTab(id, pane, btn) {
+  // Switch tabs UI
+  document.querySelectorAll(`#explain-tabs-${id} .explain-tab`).forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  // Switch panes
+  document.querySelectorAll(`#explain-body-${id} .explain-pane`).forEach(p => p.classList.remove('active'));
+  document.getElementById(`explain-pane-${id}-${pane}`).classList.add('active');
+}
+
+async function openExplain(topicId, pane) {
+  const panel = document.getElementById('explain-panel-' + topicId);
+  const body = document.getElementById('explain-body-' + topicId);
+  panel.classList.add('visible');
+
+  // Activate clicked tab
+  const tabEl = document.querySelector(`#explain-tabs-${topicId} [data-pane="${pane}"]`);
+  if(tabEl) { switchExplainTab(topicId, pane, tabEl); }
+
+  const cacheKey = topicId + '-' + pane;
+  if(explainCache[cacheKey]) return; // already loaded
+
+  const paneEl = document.getElementById(`explain-pane-${topicId}-${pane}`);
+  paneEl.innerHTML = '<span class="spinner"></span> Generating…';
+
+  const topicTitle = TOPICS.find(t => t.id === topicId)?.title || topicId;
+
+  const prompts = {
+    simple: `You are a GST 212 Introduction to Philosophy tutor. Give a clear, simple explanation of "${topicTitle}" for a Nigerian university student who finds it confusing. Write like you're explaining to a friend. Use short paragraphs. Include:
+1. A one-sentence plain-English definition
+2. The core idea in 2-3 sentences (use an analogy or metaphor to make it click)
+3. The 3 most important facts to memorise
+Format using HTML only: use <h4> for sub-headings, <p> for paragraphs, <ul><li> for lists. No markdown, no preamble.`,
+
+    examples: `You are a GST 212 Introduction to Philosophy tutor. Give 3 clear real-world or everyday examples that illustrate "${topicTitle}" for a Nigerian university student. Each example should:
+- Start with a bold label (e.g. "Example 1: Market Bargaining")
+- Be 2-3 sentences showing how the concept applies in that context
+- Relate to situations students actually encounter (lectures, daily life, Nigerian society, etc.)
+Format each example inside a <div class="example-box"><strong>Example N: Title</strong><br>text</div>. Add a short intro <p> first. No markdown, no preamble.`,
+
+    terms: `You are a GST 212 Introduction to Philosophy tutor. List all key philosophical terms for the topic "${topicTitle}" that a student MUST know for exams. For each term give: the term name, and a clear one-sentence definition.
+Format as: <div class="term-row"><span class="term-key">TERM</span><span>definition here.</span></div>. Include 6-10 terms. Add a brief intro <p> first. No markdown, no preamble.`,
+
+    traps: `You are a GST 212 Introduction to Philosophy tutor. For the topic "${topicTitle}", list 4-5 common MISTAKES and EXAM TRAPS that students fall into. For each trap:
+- Describe the mistake clearly
+- Explain why it's wrong
+- Give the correct understanding
+Format each as: <div class="trap-box"><strong>⚠️ Trap N: [short label]</strong><br>text</div>. Add a brief intro <p> first. No markdown, no preamble.`
+  };
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompts[pane] }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.map(c => c.text || '').join('') || 'Could not generate content.';
+    explainCache[cacheKey] = text;
+    paneEl.innerHTML = text;
+  } catch(e) {
+    paneEl.innerHTML = '<p style="color:var(--red)">Error connecting to AI. Please try again.</p>';
+  }
+}
+
+// ══════════ QUIZ ══════════
+function startQuiz() {
+  const topicSel = document.getElementById('quiz-topic-sel').value;
+  const count = parseInt(document.getElementById('quiz-count-sel').value);
+  timerPerQ = parseInt(document.getElementById('quiz-time-sel').value);
+
+  let pool = [];
+  if(topicSel === 'all') {
+    TOPICS.forEach(t => { if(MCQ[t.id]) MCQ[t.id].forEach((q,i) => pool.push({...q, topic:t.id, localIdx:i})); });
+  } else {
+    if(MCQ[topicSel]) MCQ[topicSel].forEach((q,i) => pool.push({...q, topic:topicSel, localIdx:i}));
+  }
+
+  pool = shuffle(pool);
+  quizQuestions = pool.slice(0, Math.min(count, pool.length));
+  quizIdx = 0;
+  quizAnswered = {};
+  quizWrong = [];
+
+  document.getElementById('quiz-start-msg').style.display = 'none';
+  document.getElementById('q-card').style.display = 'block';
+  document.getElementById('score-card').classList.remove('show');
+  document.getElementById('wrong-review').style.display = 'none';
+
+  // Timer UI
+  const timerRow = document.getElementById('timer-row');
+  if(timerPerQ > 0) {
+    timerRow.style.display = 'flex';
+  } else {
+    timerRow.style.display = 'none';
+  }
+
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if(quizIdx >= quizQuestions.length) { showScore(); return; }
+  const q = quizQuestions[quizIdx];
+  const pct = (quizIdx / quizQuestions.length) * 100;
+  document.getElementById('q-progress').style.width = pct + '%';
+  document.getElementById('q-counter').textContent = `${quizIdx + 1} / ${quizQuestions.length}`;
+
+  const topicTitle = TOPICS.find(t => t.id === q.topic)?.title || '';
+  document.getElementById('q-meta').textContent = topicTitle;
+  document.getElementById('q-text').textContent = q.q;
+
+  const fb = document.getElementById('q-feedback');
+  fb.className = 'q-feedback';
+  fb.textContent = '';
+
+  const keys = ['A','B','C','D'];
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = q.o.map((opt, i) => `
+    <button class="opt-btn" id="opt-${i}" onclick="answerQ(${i})" ${quizAnswered[quizIdx] !== undefined ? 'disabled' : ''}>
+      <span class="opt-key">${keys[i]}</span> ${opt}
+    </button>
+  `).join('');
+
+  if(quizAnswered[quizIdx] !== undefined) {
+    const chosen = quizAnswered[quizIdx];
+    highlightAnswer(chosen, q.a);
+    showFeedback(chosen === q.a);
+    clearTimer();
+  } else if(timerPerQ > 0) {
+    startTimer(timerPerQ);
+  }
+
+  document.getElementById('q-prev').disabled = quizIdx === 0;
+  document.getElementById('q-next').disabled = quizIdx >= quizQuestions.length - 1;
+}
+
+function startTimer(seconds) {
+  clearTimer();
+  timerSeconds = seconds;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timerSeconds--;
+    updateTimerDisplay();
+    if(timerSeconds <= 0) {
+      clearTimer();
+      // Auto-mark as wrong (skipped due to time)
+      if(quizAnswered[quizIdx] === undefined) {
+        const q = quizQuestions[quizIdx];
+        quizAnswered[quizIdx] = -1; // -1 = timed out
+        totalAnswered++;
+        if(topicStats[q.topic]) topicStats[q.topic].answered++;
+        currentStreak = 0;
+        quizWrong.push({ q: q.q, chosen: '(Time ran out)', correct: q.o[q.a], topic: TOPICS.find(t=>t.id===q.topic)?.title || '' });
+        document.querySelectorAll('.opt-btn').forEach((b,i) => { if(i === q.a) b.classList.add('correct'); b.disabled = true; });
+        const fb = document.getElementById('q-feedback');
+        fb.className = 'q-feedback show bad';
+        fb.textContent = `⏰ Time's up! The answer was: ${q.o[q.a]}`;
+        document.getElementById('q-next').disabled = false;
+        updateHeaderStats();
+      }
+    }
+  }, 1000);
+}
+
+function clearTimer() {
+  if(timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  const disp = document.getElementById('timer-display');
+  if(disp) disp.className = 'timer-display';
+}
+
+function updateTimerDisplay() {
+  const disp = document.getElementById('timer-display');
+  if(!disp) return;
+  const m = Math.floor(timerSeconds / 60);
+  const s = timerSeconds % 60;
+  disp.textContent = `${m}:${s.toString().padStart(2,'0')}`;
+  disp.className = 'timer-display';
+  if(timerSeconds <= 5) disp.classList.add('danger');
+  else if(timerSeconds <= Math.floor(timerPerQ * 0.3)) disp.classList.add('warning');
+}
+
+function answerQ(chosen) {
+  if(quizAnswered[quizIdx] !== undefined) return;
+  const q = quizQuestions[quizIdx];
+  quizAnswered[quizIdx] = chosen;
+  const correct = chosen === q.a;
+
+  clearTimer();
+
+  // Update stats
+  totalAnswered++;
+  if(correct) {
+    totalCorrect++;
+    currentStreak++;
+    if(currentStreak > bestStreak) bestStreak = currentStreak;
+  } else {
+    currentStreak = 0;
+    quizWrong.push({ q: q.q, chosen: q.o[chosen], correct: q.o[q.a], topic: TOPICS.find(t=>t.id===q.topic)?.title || '' });
+  }
+
+  if(topicStats[q.topic]) {
+    topicStats[q.topic].answered++;
+    if(correct) topicStats[q.topic].correct++;
+  }
+  updateHeaderStats();
+
+  highlightAnswer(chosen, q.a);
+  showFeedback(correct);
+
+  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  document.getElementById('q-prev').disabled = quizIdx === 0;
+  document.getElementById('q-next').disabled = false;
+}
+
+function highlightAnswer(chosen, correct) {
+  document.querySelectorAll('.opt-btn').forEach((b, i) => {
+    if(i === correct) b.classList.add('correct');
+    else if(i === chosen && chosen !== correct) b.classList.add('wrong');
+  });
+}
+
+function showFeedback(correct) {
+  const fb = document.getElementById('q-feedback');
+  fb.className = 'q-feedback show ' + (correct ? 'ok' : 'bad');
+  fb.textContent = correct ? '✓ Correct!' : `✗ The correct answer is: ${quizQuestions[quizIdx].o[quizQuestions[quizIdx].a]}`;
+}
+
+function moveQ(dir) {
+  clearTimer();
+  quizIdx = Math.max(0, Math.min(quizQuestions.length - 1, quizIdx + dir));
+  renderQuestion();
+}
+
+function showScore() {
+  clearTimer();
+  document.getElementById('q-card').style.display = 'none';
+  document.getElementById('timer-row').style.display = 'none';
+  const answered = Object.keys(quizAnswered).length;
+  const correct = Object.values(quizAnswered).filter((v, i) => v === quizQuestions[i]?.a).length;
+  const wrong = answered - correct;
+  const skipped = quizQuestions.length - answered;
+  const pct = answered > 0 ? Math.round((correct / quizQuestions.length) * 100) : 0;
+
+  document.getElementById('score-pct').textContent = pct + '%';
+  document.getElementById('sc-correct').textContent = correct;
+  document.getElementById('sc-wrong').textContent = wrong;
+  document.getElementById('sc-skip').textContent = skipped;
+  document.getElementById('score-card').classList.add('show');
+  document.getElementById('q-progress').style.width = '100%';
+
+  // Show review button if there are wrong answers
+  const reviewBtn = document.getElementById('review-btn');
+  if(quizWrong.length > 0) {
+    reviewBtn.style.display = 'inline-block';
+    reviewBtn.textContent = `📋 Review ${quizWrong.length} Mistake${quizWrong.length>1?'s':''}`;
+  } else {
+    reviewBtn.style.display = 'none';
+  }
+}
+
+function showWrongReview() {
+  const el = document.getElementById('wrong-review');
+  el.style.display = 'block';
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+  const list = document.getElementById('wrong-list');
+  if(quizWrong.length === 0) {
+    list.innerHTML = '<p style="color:var(--green);font-weight:600">🎉 No mistakes to review!</p>';
+    return;
+  }
+  list.innerHTML = quizWrong.map((w,i) => `
+    <div class="review-item">
+      <div class="ri-topic">${w.topic}</div>
+      <div class="ri-q">${i+1}. ${w.q}</div>
+      <div class="ri-wrong">✗ Your answer: ${w.chosen}</div>
+      <div class="ri-correct">✓ Correct answer: ${w.correct}</div>
+    </div>
+  `).join('');
+}
+
+// ══════════ FLASHCARDS ══════════
+function initFlashcards() { fcPool = shuffle([...FLASHCARDS]); fcIdx = 0; renderFC(); }
+
+function setFCTopic(val, btn) {
+  if(val === 'all') fcPool = shuffle([...FLASHCARDS]);
+  else fcPool = shuffle(FLASHCARDS.filter(c => c.t === val));
+  fcIdx = 0; fcFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  renderFC();
+}
+
+function setFCTopicSel(val) { setFCTopic(val, null); }
+
+function renderFC() {
+  if(fcPool.length === 0) { document.getElementById('fc-q').textContent = 'No cards for this topic.'; return; }
+  const card = fcPool[fcIdx];
+  document.getElementById('fc-q').textContent = card.q;
+  document.getElementById('fc-a').textContent = card.a;
+  document.getElementById('fc-progress').textContent = `Card ${fcIdx + 1} of ${fcPool.length}`;
+  document.getElementById('flashcard').classList.remove('flipped');
+  fcFlipped = false;
+}
+
+function flipCard() {
+  fcFlipped = !fcFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped', fcFlipped);
+}
+
+function fcNext(dir) {
+  if(dir === 1 && fcIdx < fcPool.length - 1) fcIdx++;
+  else if(dir === -1 && fcIdx > 0) fcIdx--;
+  renderFC();
+}
+
+function fcShuffle() {
+  fcPool = shuffle(fcPool);
+  fcIdx = 0;
+  renderFC();
+}
+
+// ══════════ ASK AI (CHAT) ══════════
+function quickAsk(el) {
+  document.getElementById('chat-input').value = el.textContent;
+  sendChat();
+}
+
+function chatEnter(e) {
+  if(e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+}
+
+async function sendChat() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if(!msg) return;
+  input.value = '';
+
+  appendMsg('user', msg);
+  chatHistory.push({ role: 'user', content: msg });
+
+  const loadId = 'ai-' + Date.now();
+  appendMsg('ai', '<span class="spinner"></span> Thinking…', loadId);
+
+  const systemPrompt = `You are an expert GST 212 Introduction to Philosophy tutor. You know the course deeply: the nature and characteristics of philosophy, the four modes (speculative/prescriptive/analytic/critical) and their associated philosophers (Aristotle, Kant, Wittgenstein), the four branches (metaphysics, epistemology, axiology, logic), the five sources of knowledge (revelation, empirical, authoritative, rational, intuition), syllogism types and figures, the nine rules of symbolic logic inference (Modus Ponens, Modus Tollens, Hypothetical Syllogism, Disjunctive Syllogism, Simplification, Conjunction, Addition, Constructive Dilemma, Reductio), formal and informal fallacies, the three laws of thought (Identity, Non-Contradiction, Excluded Middle), types of arguments (valid, sound, strong, cogent), William Perry's four-stage model, and philosophy's relationship to religion and human existence. Answer concisely and helpfully. If the student asks you to quiz them, give one question and wait. Keep responses under 200 words.`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: chatHistory
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.map(c => c.text || '').join('') || 'Sorry, I could not respond right now.';
+
+    chatHistory.push({ role: 'assistant', content: reply });
+    updateMsg(loadId, reply);
+  } catch(e) {
+    updateMsg(loadId, 'Error connecting to AI. Please try again.');
+  }
+}
+
+function appendMsg(role, content, id) {
+  const msgs = document.getElementById('chat-msgs');
+  const avatar = role === 'user' ? '👤' : '🎓';
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  if(id) div.id = id;
+  div.innerHTML = `
+    <div class="msg-avatar">${avatar}</div>
+    <div class="msg-bubble">${content}</div>
+  `;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function updateMsg(id, content) {
+  const el = document.getElementById(id);
+  if(el) el.querySelector('.msg-bubble').textContent = content;
+}
+
+// ══════════ PROGRESS ══════════
+function updateHeaderStats() {
+  document.getElementById('stat-done').textContent = totalAnswered;
+  const pct = totalAnswered > 0 ? Math.round((totalCorrect/totalAnswered)*100) + '%' : '0%';
+  document.getElementById('stat-pct').textContent = pct;
+  document.getElementById('stat-streak').textContent = currentStreak;
+}
+
+function renderProgress() {
+  const ob = totalAnswered > 0 ? Math.round((totalCorrect/totalAnswered)*100)+'%' : '—';
+  document.getElementById('ob-score').textContent = ob;
+  document.getElementById('ob-answered').textContent = totalAnswered;
+  document.getElementById('ob-correct').textContent = totalCorrect;
+  document.getElementById('ob-streak').textContent = bestStreak;
+  const studied = TOPICS.filter(t => topicStats[t.id]?.answered > 0).length;
+  document.getElementById('ob-topics').textContent = `${studied} / 11`;
+
+  const grid = document.getElementById('prog-grid');
+  grid.innerHTML = TOPICS.map(t => {
+    const s = topicStats[t.id] || {answered:0, correct:0};
+    const pct = s.answered > 0 ? Math.round((s.correct/s.answered)*100) : 0;
+    return `
+      <div class="prog-card">
+        <div class="prog-card-top">
+          <div class="prog-card-name">${t.id.replace('t','T')}. ${t.title}</div>
+          <div class="prog-card-pct">${s.answered > 0 ? pct+'%' : '—'}</div>
+        </div>
+        <div class="prog-bar-bg">
+          <div class="prog-bar-fg" style="width:${pct}%"></div>
+        </div>
+        <div class="prog-card-stats">${s.correct} correct · ${s.answered - s.correct} wrong · ${s.answered} total</div>
+      </div>
+    `;
+  }).join('');
+
+  renderBadges();
+}
+
+// ══════════ BADGES ══════════
+const BADGE_DEFS = [
+  { id:'first_answer', icon:'🎯', label:'First Step', desc:'Answer your first question', check:()=>totalAnswered>=1 },
+  { id:'ten_correct', icon:'⭐', label:'Getting There', desc:'Get 10 correct answers', check:()=>totalCorrect>=10 },
+  { id:'fifty_correct', icon:'🌟', label:'On a Roll', desc:'Get 50 correct answers', check:()=>totalCorrect>=50 },
+  { id:'hundred_correct', icon:'💯', label:'Centurion', desc:'Get 100 correct answers', check:()=>totalCorrect>=100 },
+  { id:'streak5', icon:'🔥', label:'On Fire', desc:'5 correct answers in a row', check:()=>bestStreak>=5 },
+  { id:'streak10', icon:'🚀', label:'Unstoppable', desc:'10 correct in a row', check:()=>bestStreak>=10 },
+  { id:'all_topics', icon:'🗺️', label:'Explorer', desc:'Study all 11 topics', check:()=>TOPICS.every(t=>topicStats[t.id]?.answered>0) },
+  { id:'perfect_quiz', icon:'🏆', label:'Perfect Score', desc:'Complete a quiz with 100%', check:()=>{ const a=Object.keys(quizAnswered).length; return a>0 && a===quizQuestions.length && Object.values(quizAnswered).every((v,i)=>v===quizQuestions[i]?.a); }},
+  { id:'accuracy80', icon:'🎖️', label:'Sharp Mind', desc:'Reach 80% overall accuracy', check:()=>totalAnswered>=20 && (totalCorrect/totalAnswered)>=0.8 },
+  { id:'two_fifty', icon:'🧠', label:'Scholar', desc:'Answer 250 questions', check:()=>totalAnswered>=250 },
+];
+
+function renderBadges() {
+  const grid = document.getElementById('badges-grid');
+  grid.innerHTML = BADGE_DEFS.map(b => {
+    const earned = b.check();
+    return `<div class="badge-chip ${earned ? 'earned' : 'locked'}" title="${b.desc}">
+      ${b.icon} ${b.label}${earned ? '' : ' 🔒'}
+    </div>`;
+  }).join('');
+}
+
+// ══════════ DARK MODE ══════════
+function toggleDark() {
+  darkMode = !darkMode;
+  document.body.classList.toggle('dark', darkMode);
+  document.getElementById('dark-btn').textContent = darkMode ? '☀️ Light' : '🌙 Dark';
+}
+
+// ══════════ PDF EXPORT ══════════
+function exportNotesPDF() {
+  const notesEl = document.getElementById('notes-content');
+  const topicData = NOTES[currentTopic];
+  if(!topicData) { alert('Select a topic first.'); return; }
+
+  const printWindow = window.open('', '_blank');
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <title>GST 212 – ${topicData.heading}</title>
+      <style>
+        body { font-family: Georgia, serif; max-width: 750px; margin: 40px auto; color: #1a1a1a; line-height: 1.7; }
+        h1 { font-size: 1.6rem; border-bottom: 3px solid #c9a84c; padding-bottom: 10px; margin-bottom: 24px; }
+        h2 { font-size: 1.1rem; color: #1a1a2e; margin: 20px 0 8px; border-left: 4px solid #c9a84c; padding-left: 10px; }
+        p { margin-bottom: 10px; }
+        ul { margin: 6px 0 14px 20px; }
+        li { margin-bottom: 6px; }
+        .key-box { background: #fffbf0; border: 1px solid #c9a84c; border-left: 4px solid #c9a84c; padding: 10px 14px; margin: 10px 0; border-radius: 4px; }
+        .footer { margin-top: 40px; font-size: 0.8rem; color: #aaa; border-top: 1px solid #ddd; padding-top: 10px; }
+        @media print { body { margin: 20px; } }
+      </style>
+    </head>
+    <body>
+      <h1>GST 212 — ${topicData.heading}</h1>
+      ${notesEl.innerHTML.replace(/<button[^>]*>[\s\S]*?<\/button>/gi, '').replace(/<div class="ai-response[^>]*>[\s\S]*?<\/div>/gi, '')}
+      <div class="footer">GST 212 Philosophy Study Hub • Exported notes for ${topicData.heading}</div>
+    </body>
+    </html>
+  `);
+  printWindow.document.close();
+  setTimeout(() => { printWindow.print(); }, 400);
+}
+
+// ══════════ RESET PROGRESS ══════════
+function resetProgress() {
+  if(!confirm('Reset all your progress? This cannot be undone.')) return;
+  totalAnswered = 0; totalCorrect = 0;
+  currentStreak = 0; bestStreak = 0;
+  TOPICS.forEach(t => topicStats[t.id] = {answered:0, correct:0});
+  updateHeaderStats();
+  renderProgress();
+  alert('Progress reset! Start fresh. 💪');
+}
+
+// ══════════ UTILS ══════════
+function shuffle(arr) {
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+</script>
+</body>
+</html>
